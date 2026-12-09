@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions | Mardi International</title>
+  <meta name="description" content="Answers to common questions about ordering, payment, delivery, exchanges and products at Mardi International.">
+  <meta property="og:title" content="Frequently Asked Questions | Mardi International"><meta property="og:description" content="Helpful answers about shopping with Mardi International in Cameroon."><meta property="og:type" content="website"><meta property="og:image" content="images/icons/og-image.svg">
+  <link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="site-announcement"></div><div id="site-header"></div>
+  <main id="main-content">
+    <section class="shop-banner page-banner page-banner-faq" aria-labelledby="page-title"><img class="page-banner-image" src="images/banners/page-banner-faq.svg" width="1200" height="500" alt="" aria-hidden="true" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;"><div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html" data-i18n="shop.home">Home</a><span>/</span><span data-i18n="page.faq.title">Frequently Asked Questions</span></nav>
+      <h1 id="page-title" data-i18n="faq.title">How can we help?</h1>
+      <p data-i18n="faq.subtitle">Browse quick answers about shopping with Mardi International.</p>
+    </div></section>
+    <section class="section-sm"><div class="container faq-container">
+      <label class="faq-search"><span class="sr-only" data-i18n="faq.searchLabel">Search questions</span><input id="faq-search" type="search" class="form-input" data-i18n-placeholder="faq.searchPlaceholder" placeholder="Search a question or topic"></label>
+      <div class="faq-tabs" role="tablist" aria-label="FAQ categories">
+        <button type="button" role="tab" aria-selected="true" class="faq-tab is-active" data-faq-category="orders" data-i18n="faq.orders">Orders</button>
+        <button type="button" role="tab" aria-selected="false" class="faq-tab" data-faq-category="payment" data-i18n="faq.payment">Payment</button>
+        <button type="button" role="tab" aria-selected="false" class="faq-tab" data-faq-category="delivery" data-i18n="faq.delivery">Delivery</button>
+        <button type="button" role="tab" aria-selected="false" class="faq-tab" data-faq-category="returns" data-i18n="faq.returns">Returns</button>
+        <button type="button" role="tab" aria-selected="false" class="faq-tab" data-faq-category="products" data-i18n="faq.products">Products</button>
+      </div>
+      <div id="faq-list" class="faq-list"></div>
+      <p id="faq-no-results" class="faq-no-results" hidden data-i18n="faq.noResults">No matching questions. Try another search.</p>
+    </div></section>
+    <section class="section-sm"><div class="container"><div class="faq-help-box">
+      <div><span class="section-kicker" data-i18n="faq.helpKicker">We're happy to help</span><h2 data-i18n="faq.helpTitle">Still need help?</h2><p data-i18n="faq.helpText">Chat with our team on WhatsApp and we'll do our best to assist.</p></div>
+      <a id="faq-whatsapp-link" class="btn btn-gold btn-lg" target="_blank" rel="noopener noreferrer" data-i18n="faq.chatWhatsApp">Chat on WhatsApp</a>
+    </div></div></section>
+  </main>
+  <div id="site-footer"></div><div id="site-floating"></div>
+  <script src="js/config.js"></script><script src="js/i18n.js"></script><script src="js/utils.js"></script><script src="js/components.js"></script><script src="data/products.js"></script><script src="js/main.js"></script><script src="js/faq.js"></script>
+</body>
+</html>

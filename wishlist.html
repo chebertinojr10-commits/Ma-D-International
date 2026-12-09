@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist | Mardi International</title>
+  <meta name="description" content="View your saved favorites from Mardi International and add available products to your cart.">
+  <meta property="og:title" content="Wishlist | Mardi International">
+  <meta property="og:description" content="View your saved favorites from Mardi International and add available products to your cart.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/icons/og-image.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+<link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.svg" type="image/svg+xml"></head>
+<body>
+  <div id="site-announcement"></div>
+  <div id="site-header"></div>
+  <main id="main-content">
+    <section class="shop-banner" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html" data-i18n="shop.home">Home</a><span>/</span><span data-i18n="wishlist.title">My Wishlist</span></nav>
+        <h1 id="page-title" data-i18n="wishlist.title">My Wishlist</h1>
+        <p data-i18n="wishlist.subtitle">Your saved favorites, all in one place.</p>
+      </div>
+    </section>
+    <section class="section-sm">
+      <div class="container">
+        <div id="wishlist-empty" class="cart-empty" hidden>
+          <div class="cart-empty-icon" aria-hidden="true">♡</div>
+          <h2 data-i18n="wishlist.emptyTitle">Your wishlist is empty</h2>
+          <p data-i18n="wishlist.emptyText">Tap the heart on anything you love and find it here.</p>
+          <a href="shop.html" class="btn btn-primary" data-i18n="cart.continueShopping">Continue shopping</a>
+        </div>
+        <div id="wishlist-grid" class="shop-grid"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <div id="site-floating"></div>
+  <script src="js/config.js"></script><script src="js/i18n.js"></script><script src="js/utils.js"></script><script src="js/components.js"></script><script src="data/products.js"></script><script src="js/main.js"></script><script src="js/wishlist.js"></script>
+</body>
+</html>

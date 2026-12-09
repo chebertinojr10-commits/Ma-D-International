@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Mardi International</title>
+  <meta name="description" content="Browse baby and mom essentials, beauty, home appliances and shoes from Mardi International. Prices in FCFA with delivery across Cameroon.">
+  <meta property="og:title" content="Shop | Mardi International">
+  <meta property="og:description" content="Browse baby and mom essentials, beauty, home appliances and shoes from Mardi International. Prices in FCFA with delivery across Cameroon.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/icons/og-image.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css">
+<link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.svg" type="image/svg+xml"></head>
+<body>
+  <div id="site-announcement"></div><div id="site-header"></div>
+  <main id="main-content">
+    <section class="shop-banner page-banner page-banner-shop" aria-labelledby="page-title">
+      <img class="page-banner-image" src="images/banners/page-banner-shop.svg" width="1200" height="500" alt="" aria-hidden="true" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html" data-i18n="shop.home">Home</a><span aria-hidden="true">/</span><span data-i18n="shop.breadcrumb">Shop</span></nav>
+        <h1 id="page-title" data-i18n="shop.title">Shop All Products</h1>
+        <p data-i18n="shop.subtitle">Explore essentials for every part of family life.</p>
+      </div>
+    </section>
+    <section class="shop-page">
+      <div class="container">
+        <div class="shop-toolbar">
+          <label class="shop-search"><span class="sr-only" data-i18n="shop.searchAria">Search products</span><input id="shop-search" type="search" data-i18n-placeholder="shop.searchPlaceholder" placeholder="Search products..."></label>
+          <button class="btn btn-secondary filter-mobile-toggle" type="button" data-filter-open><span data-i18n="shop.filters">Filters</span></button>
+          <label class="sort-control"><span data-i18n="shop.sort">Sort</span><select id="shop-sort"><option value="newest" data-i18n="shop.sortNewest">Newest</option><option value="price-low" data-i18n="shop.sortPriceLow">Price: low to high</option><option value="price-high" data-i18n="shop.sortPriceHigh">Price: high to low</option><option value="best" data-i18n="shop.sortBest">Best selling</option><option value="rated" data-i18n="shop.sortRated">Top rated</option></select></label>
+        </div>
+        <div class="category-tabs" id="category-tabs"></div>
+        <div class="shop-layout">
+          <aside class="shop-sidebar" id="shop-sidebar">
+            <div class="filter-drawer-header"><h2 data-i18n="shop.filters">Filters</h2><button class="icon-btn" type="button" data-filter-close data-i18n-aria="shop.closeFilters" aria-label="Close filters">×</button></div>
+            <form id="shop-filters">
+              <fieldset><legend data-i18n="shop.category">Category</legend><select id="filter-category" class="form-select" data-i18n-aria="shop.filterCategory" aria-label="Filter by category"><option value="all" data-i18n="shop.all">All</option><option value="baby-mom" data-i18n="footer.catBabyMom">Baby &amp; Mom</option><option value="beauty" data-i18n="footer.catBeauty">Beauty &amp; Cosmetics</option><option value="appliances" data-i18n="footer.catAppliances">Home Appliances</option><option value="shoes" data-i18n="footer.catShoes">Shoes</option></select></fieldset>
+              <fieldset><legend data-i18n="shop.subcategory">Subcategory</legend><div id="subcategory-options"></div></fieldset>
+              <fieldset><legend data-i18n="shop.priceRange">Price range</legend><div class="range-values"><span id="range-min">0 FCFA</span><span id="range-max">50,000 FCFA</span></div><input id="price-range" type="range" min="0" max="50000" step="500" value="50000" data-i18n-aria="shop.maxPrice" aria-label="Maximum price"></fieldset>
+              <fieldset><legend data-i18n="shop.size">Size</legend><div id="size-options" class="filter-options"></div></fieldset>
+              <fieldset><legend data-i18n="shop.color">Color</legend><div id="color-options" class="filter-options"></div></fieldset>
+              <fieldset><legend data-i18n="shop.availability">Availability</legend><label class="filter-check"><input type="checkbox" id="filter-in-stock"><span data-i18n="shop.inStock">In stock</span></label><label class="filter-check"><input type="checkbox" id="filter-on-sale"><span data-i18n="shop.onSale">On sale</span></label></fieldset>
+            </form>
+            <button class="btn btn-primary filter-apply" type="button" data-filter-close data-i18n="shop.applyFilters">Apply filters</button>
+          </aside>
+          <div class="filter-backdrop" data-filter-close></div>
+          <div class="shop-results">
+            <div class="results-meta"><span id="result-count">0 <span data-i18n="shop.results">products</span></span><button id="clear-filters" class="text-button" type="button" data-i18n="shop.clearAll">Clear all</button></div>
+            <div id="active-filters" class="active-filters"></div>
+            <div id="shop-grid" class="shop-grid"></div>
+            <div id="no-products" class="no-products" hidden><h2 data-i18n="shop.noResults">No products found</h2><p data-i18n="shop.noResultsText">Try changing or clearing your filters.</p></div>
+            <div class="load-more-wrap"><button id="load-more" class="btn btn-secondary" type="button" data-i18n="shop.loadMore">Load more</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div><div id="site-floating"></div>
+  <script src="js/config.js"></script><script src="js/i18n.js"></script><script src="js/utils.js"></script><script src="js/components.js"></script><script src="data/products.js"></script><script src="js/main.js"></script><script src="js/shop.js"></script>
+</body>
+</html>

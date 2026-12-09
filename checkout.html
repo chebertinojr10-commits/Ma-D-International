@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Mardi International</title>
+  <meta name="description" content="Place your Mardi International order with delivery across Cameroon and payment by mobile money or on delivery.">
+  <meta property="og:title" content="Checkout | Mardi International">
+  <meta property="og:description" content="Place your Mardi International order with delivery across Cameroon and payment by mobile money or on delivery.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/icons/og-image.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+<link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.svg" type="image/svg+xml"></head>
+<body>
+  <div id="site-announcement"></div>
+  <div id="site-header"></div>
+  <main id="main-content">
+    <section class="shop-banner" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html" data-i18n="shop.home">Home</a><span>/</span><a href="cart.html" data-i18n="nav.cart">Shopping cart</a><span>/</span><span data-i18n="page.checkout.title">Checkout</span></nav>
+        <h1 id="page-title" data-i18n="checkout.title">Checkout</h1>
+      </div>
+    </section>
+    <section class="checkout-page section-sm">
+      <div class="container">
+        <div id="checkout-empty" class="cart-empty" hidden>
+          <div class="cart-empty-icon" aria-hidden="true">♡</div>
+          <h2 data-i18n="checkout.emptyTitle">Your cart is empty</h2>
+          <p data-i18n="checkout.emptyText">Add a few favorites before checking out.</p>
+          <a class="btn btn-primary" href="shop.html" data-i18n="cart.continueShopping">Continue shopping</a>
+        </div>
+        <div id="checkout-layout" class="checkout-layout">
+          <form id="checkout-form" class="checkout-form" novalidate>
+            <section class="card checkout-card">
+              <div class="card-body">
+                <h2 data-i18n="checkout.customerTitle">Contact details</h2>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="customer-name" data-i18n="checkout.fullName">Full name</label>
+                    <input class="form-input" id="customer-name" name="name" autocomplete="name" required aria-describedby="error-name">
+                    <span class="field-error" id="error-name" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="customer-phone" data-i18n="checkout.phone">Phone number</label>
+                    <input class="form-input" id="customer-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="error-phone">
+                    <span class="field-error" id="error-phone" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="customer-whatsapp" data-i18n="checkout.whatsapp">WhatsApp number</label>
+                    <input class="form-input" id="customer-whatsapp" name="whatsapp" type="tel" inputmode="tel" required aria-describedby="error-whatsapp">
+                    <span class="field-error" id="error-whatsapp" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="customer-email"><span data-i18n="checkout.email">Email</span> <span class="optional-label" data-i18n="checkout.optional">(optional)</span></label>
+                    <input class="form-input" id="customer-email" name="email" type="email" autocomplete="email" aria-describedby="error-email">
+                    <span class="field-error" id="error-email" aria-live="polite"></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card checkout-card">
+              <div class="card-body">
+                <h2 data-i18n="checkout.deliveryTitle">Delivery details</h2>
+                <div class="form-group">
+                  <span class="form-label" data-i18n="checkout.deliveryMethod">Delivery method</span>
+                  <div class="choice-row">
+                    <label class="choice-card"><input type="radio" name="deliveryMethod" value="home" checked><span data-i18n="checkout.homeDelivery">Home delivery</span></label>
+                    <label class="choice-card"><input type="radio" name="deliveryMethod" value="pickup"><span data-i18n="checkout.pickup">Pickup</span></label>
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="customer-region" data-i18n="checkout.region">Region</label>
+                    <select class="form-select" id="customer-region" name="region" required aria-describedby="error-region"><option value="" data-i18n="checkout.chooseRegion">Choose a region</option></select>
+                    <span class="field-error" id="error-region" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="customer-city" data-i18n="checkout.city">City or town</label>
+                    <input class="form-input" id="customer-city" name="city" autocomplete="address-level2" required aria-describedby="error-city">
+                    <span class="field-error" id="error-city" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="customer-neighborhood" data-i18n="checkout.neighborhood">Neighborhood</label>
+                    <input class="form-input" id="customer-neighborhood" name="neighborhood" required aria-describedby="error-neighborhood">
+                    <span class="field-error" id="error-neighborhood" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="customer-landmark"><span data-i18n="checkout.landmark">Landmark</span> <span class="optional-label" data-i18n="checkout.optional">(optional)</span></label>
+                    <input class="form-input" id="customer-landmark" name="landmark" aria-describedby="error-landmark">
+                    <span class="field-error" id="error-landmark" aria-live="polite"></span>
+                  </div>
+                  <div class="form-group form-grid-wide">
+                    <label class="form-label" for="delivery-notes"><span data-i18n="checkout.deliveryNotes">Delivery notes</span> <span class="optional-label" data-i18n="checkout.optional">(optional)</span></label>
+                    <textarea class="form-textarea" id="delivery-notes" name="notes" rows="3" data-i18n-placeholder="checkout.notesPlaceholder" placeholder="Anything else we should know?"></textarea>
+                  </div>
+                </div>
+                <p id="delivery-time" class="checkout-hint" aria-live="polite"></p>
+              </div>
+            </section>
+
+            <section class="card checkout-card">
+              <div class="card-body">
+                <h2 data-i18n="checkout.paymentTitle">Payment</h2>
+                <div class="payment-options">
+                  <label class="payment-choice"><input type="radio" name="payment" value="delivery" checked><span data-i18n="checkout.payDelivery">Pay on delivery</span></label>
+                  <label class="payment-choice"><input type="radio" name="payment" value="mtn"><span data-i18n="checkout.mtn">MTN Mobile Money</span></label>
+                  <label class="payment-choice"><input type="radio" name="payment" value="orange"><span data-i18n="checkout.orange">Orange Money</span></label>
+                </div>
+                <p id="payment-instructions" class="checkout-hint" aria-live="polite"></p>
+              </div>
+            </section>
+            <button class="btn btn-primary btn-lg checkout-submit" type="submit" data-i18n="checkout.placeOrder">Place order on WhatsApp</button>
+          </form>
+
+          <aside class="cart-summary card checkout-summary" aria-labelledby="checkout-summary-title">
+            <div class="card-body">
+              <h2 id="checkout-summary-title" data-i18n="cart.summary">Order summary</h2>
+              <div id="checkout-items" class="checkout-items"></div>
+              <div class="summary-line"><span data-i18n="cart.subtotal">Subtotal</span><strong id="checkout-subtotal">0 FCFA</strong></div>
+              <div class="summary-line"><span data-i18n="checkout.deliveryFee">Delivery fee</span><strong id="checkout-delivery-fee">0 FCFA</strong></div>
+              <div class="summary-line" id="checkout-discount-row" hidden><span data-i18n="cart.discount">Discount</span><strong id="checkout-discount">−0 FCFA</strong></div>
+              <div class="summary-line summary-total"><span data-i18n="cart.total">Total</span><strong id="checkout-total">0 FCFA</strong></div>
+              <p id="checkout-promo-note" class="promo-hint"></p>
+              <a href="cart.html" class="text-button" data-i18n="checkout.editCart">Edit cart</a>
+            </div>
+          </aside>
+        </div>
+        <section id="checkout-thank-you" class="checkout-thank-you card" hidden aria-live="polite">
+          <div class="card-body">
+            <div class="cart-empty-icon" aria-hidden="true">✓</div>
+            <h2 data-i18n="checkout.thankYou">Thank you for your order!</h2>
+            <p data-i18n="checkout.orderSaved">We saved your order. Continue in WhatsApp to confirm it with our team.</p>
+            <p><span data-i18n="checkout.orderNumber">Order number</span>: <strong id="thank-you-order-number"></strong></p>
+            <a href="shop.html" class="btn btn-primary" data-i18n="cart.continueShopping">Continue shopping</a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <div id="site-floating"></div>
+  <script src="js/config.js"></script><script src="js/i18n.js"></script><script src="js/utils.js"></script><script src="js/components.js"></script><script src="data/products.js"></script><script src="js/main.js"></script><script src="js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | Mardi International</title>
+  <meta name="description" content="Review your Mardi International cart, apply a promo code and check free delivery progress.">
+  <meta property="og:title" content="Cart | Mardi International">
+  <meta property="og:description" content="Review your Mardi International cart, apply a promo code and check free delivery progress.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/icons/og-image.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+<link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.svg" type="image/svg+xml"></head>
+<body>
+  <div id="site-announcement"></div>
+  <div id="site-header"></div>
+  <main id="main-content">
+    <section class="shop-banner" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html" data-i18n="shop.home">Home</a><span>/</span><span data-i18n="nav.cart">Shopping cart</span></nav>
+        <h1 id="page-title" data-i18n="page.cart.title">Your Shopping Cart</h1>
+      </div>
+    </section>
+    <section class="cart-page section-sm">
+      <div class="container">
+        <div id="cart-empty" class="cart-empty" hidden>
+          <div class="cart-empty-icon" aria-hidden="true">♡</div>
+          <h2 data-i18n="cart.emptyTitle">Your cart is waiting for something lovely</h2>
+          <p data-i18n="cart.emptyText">Browse our favorites for your family and home.</p>
+          <a href="shop.html" class="btn btn-primary" data-i18n="cart.continueShopping">Continue shopping</a>
+        </div>
+        <div id="cart-content" class="cart-layout">
+          <div class="cart-main">
+            <div id="cart-items" class="cart-items"></div>
+            <div class="cart-list-actions">
+              <a class="btn btn-secondary" href="shop.html" data-i18n="cart.continueShopping">Continue shopping</a>
+              <button id="clear-cart" class="text-button" type="button" data-i18n="cart.clearCart">Clear cart</button>
+            </div>
+            <section class="card cart-promo">
+              <div class="card-body">
+                <h2 data-i18n="cart.promoTitle">Have a promo code?</h2>
+                <form id="promo-form" class="promo-form" novalidate>
+                  <label class="sr-only" for="promo-code" data-i18n="cart.promoLabel">Promo code</label>
+                  <input class="form-input" id="promo-code" name="promo" autocomplete="off" data-i18n-placeholder="cart.promoPlaceholder" placeholder="Enter code">
+                  <button class="btn btn-secondary" type="submit" data-i18n="cart.applyPromo">Apply</button>
+                </form>
+                <p id="promo-message" class="promo-message" aria-live="polite"></p>
+                <p class="promo-hint" data-i18n="cart.promoHint">Try WELCOME10 for 10% off.</p>
+              </div>
+            </section>
+          </div>
+          <aside class="cart-summary card" aria-labelledby="cart-summary-title">
+            <div class="card-body">
+              <h2 id="cart-summary-title" data-i18n="cart.summary">Order summary</h2>
+              <div class="summary-line"><span data-i18n="cart.subtotal">Subtotal</span><strong id="cart-subtotal">0 FCFA</strong></div>
+              <div class="summary-line"><span data-i18n="cart.deliveryEstimate">Delivery estimate</span><strong id="cart-delivery-estimate" data-i18n="cart.atCheckout">Calculated at checkout</strong></div>
+              <div class="summary-line" id="cart-discount-row" hidden><span data-i18n="cart.discount">Discount</span><strong id="cart-discount">−0 FCFA</strong></div>
+              <div class="summary-line summary-total"><span data-i18n="cart.total">Total</span><strong id="cart-total">0 FCFA</strong></div>
+              <div class="free-delivery">
+                <p id="free-delivery-message" data-i18n="cart.freeDeliveryPrompt">Add more for free delivery.</p>
+                <div class="progress-track" role="progressbar" data-i18n-aria="cart.freeProgress" aria-label="Progress toward free delivery" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="0"><span id="free-delivery-progress"></span></div>
+              </div>
+              <a id="checkout-link" class="btn btn-primary btn-lg cart-checkout" href="checkout.html" data-i18n="cart.checkout">Continue to checkout</a>
+              <p class="cart-payment-note" data-i18n="cart.paymentNote">Pay on delivery or choose mobile money at checkout.</p>
+            </div>
+          </aside>
+        </div>
+        <section id="cart-suggestions" class="section-sm">
+          <div class="section-heading"><h2 data-i18n="cart.suggestions">You may also like</h2></div>
+          <div id="cart-suggested-grid" class="shop-grid"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <div id="site-floating"></div>
+  <script src="js/config.js"></script><script src="js/i18n.js"></script><script src="js/utils.js"></script><script src="js/components.js"></script><script src="data/products.js"></script><script src="js/main.js"></script><script src="js/cart.js"></script>
+</body>
+</html>

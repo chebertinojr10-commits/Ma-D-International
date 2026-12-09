@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Mardi International - Design System Tokens
+   All colors, typography, spacing, radii, shadows, and transitions live here.
+   ========================================================================== */
+
+:root {
+  /* Brand Colors */
+  --color-blush-50: #FFF8FA;
+  --color-blush-100: #FDF0F3;
+  --color-blush-200: #FADCE3;
+  --color-blush-300: #F4C6D0; /* Primary blush pink */
+  --color-blush-400: #E5A4B3;
+  --color-blush-500: #CE7C90;
+
+  /* Background & Surface Colors */
+  --color-cream: #FFF8F3;     /* Main warm cream background */
+  --color-cream-dark: #F7ECE4;
+  --color-surface: #FFFFFF;
+
+  /* Text & Dark Section Colors (Deep Plum) */
+  --color-plum: #3B1F2B;      /* Primary text & dark sections */
+  --color-plum-dark: #28131C;
+  --color-plum-light: #593545;
+  --color-plum-muted: #705560;
+
+  /* Gold Accent */
+  --color-gold: #C9A24B;      /* Badges & highlights */
+  --color-gold-light: #F6ECD4;
+  --color-gold-dark: #8C6A1D; /* Accessible dark gold for text on cream */
+
+  /* Semantic & Status Colors */
+  --color-success: #256D43;
+  --color-success-bg: #E9F6EE;
+  --color-error: #B83227;
+  --color-error-bg: #FDECEA;
+  --color-warning: #9C6514;
+  --color-warning-bg: #FEF5E6;
+
+  /* Neutral Grays */
+  --color-gray-100: #F6F3F1;
+  --color-gray-200: #E8E1DD;
+  --color-gray-300: #D1C7C2;
+  --color-gray-400: #9E918B;
+  --color-gray-500: #6B5E59;
+
+  /* Typography */
+  --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Type Scale (mobile-first fluid/clean sizes) */
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.25rem;     /* 20px */
+  --text-2xl: 1.5rem;     /* 24px */
+  --text-3xl: 1.875rem;   /* 30px */
+  --text-4xl: 2.375rem;   /* 38px */
+
+  /* Line Heights */
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+
+  /* Font Weights */
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+
+  /* Border Radius Scale (generous rounded corners for a soft look) */
+  --radius-sm: 0.5rem;    /* 8px */
+  --radius-md: 0.875rem;  /* 14px */
+  --radius-lg: 1.25rem;   /* 20px */
+  --radius-xl: 1.75rem;   /* 28px */
+  --radius-full: 9999px;
+
+  /* Soft Shadow Scale */
+  --shadow-sm: 0 2px 8px rgba(59, 31, 43, 0.06);
+  --shadow-md: 0 6px 20px rgba(59, 31, 43, 0.09);
+  --shadow-lg: 0 12px 32px rgba(59, 31, 43, 0.14);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 240ms ease;
+  --transition-slow: 360ms ease;
+
+  /* Layout Tokens */
+  --container-max: 1200px;
+  --header-height: 68px;
+
+  /* Z-index Layers */
+  --z-header: 100;
+  --z-floating: 150;
+  --z-backdrop: 200;
+  --z-drawer: 250;
+}

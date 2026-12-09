@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Mardi International</title>
+  <meta name="description" content="Contact Mardi International in Cameroon by phone, WhatsApp or email. We're happy to help with your order.">
+  <meta property="og:title" content="Contact Mardi International"><meta property="og:description" content="We're here to help with your order and product questions."><meta property="og:type" content="website"><meta property="og:image" content="images/icons/og-image.svg">
+  <link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/icons/apple-touch-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/layout.css"><link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="site-announcement"></div><div id="site-header"></div>
+  <main id="main-content">
+    <section class="shop-banner page-banner page-banner-contact" aria-labelledby="page-title"><img class="page-banner-image" src="images/banners/page-banner-contact.svg" width="1200" height="500" alt="" aria-hidden="true" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;"><div class="container">
+      <nav class="breadcrumb" data-i18n-aria="nav.breadcrumb" aria-label="Breadcrumb"><a href="index.html" data-i18n="shop.home">Home</a><span>/</span><span data-i18n="page.contact.title">Contact Us</span></nav>
+      <h1 id="page-title" data-i18n="contact.title">We'd love to hear from you</h1>
+      <p data-i18n="contact.subtitle">Questions about a product or order? Our team is ready to help.</p>
+    </div></section>
+    <section class="section-sm"><div class="container">
+      <div class="contact-info-grid">
+        <a class="contact-info-card" id="contact-phone-link"><span class="feature-icon" aria-hidden="true">☎</span><span class="contact-info-label" data-i18n="contact.phone">Call us</span><strong id="contact-phone"></strong></a>
+        <a class="contact-info-card" id="contact-whatsapp-link" target="_blank" rel="noopener noreferrer"><span class="feature-icon" aria-hidden="true">☏</span><span class="contact-info-label" data-i18n="contact.whatsapp">WhatsApp</span><strong id="contact-whatsapp"></strong></a>
+        <a class="contact-info-card" id="contact-email-link"><span class="feature-icon" aria-hidden="true">✉</span><span class="contact-info-label" data-i18n="contact.email">Email</span><strong id="contact-email"></strong></a>
+        <div class="contact-info-card"><span class="feature-icon" aria-hidden="true">⌖</span><span class="contact-info-label" data-i18n="contact.address">Address</span><strong id="contact-address"></strong></div>
+        <div class="contact-info-card contact-hours"><span class="feature-icon" aria-hidden="true">◷</span><span class="contact-info-label" data-i18n="contact.openingHours">Opening hours</span><strong id="contact-hours">Monday-Friday, 08:30-18:00 | Saturday, 09:00-15:00</strong><span id="open-status" class="open-status" aria-live="polite"></span></div>
+      </div>
+    </div></section>
+    <section class="section"><div class="container contact-main-grid">
+      <section class="card contact-form-card" aria-labelledby="contact-form-title"><div class="card-body">
+        <span class="section-kicker" data-i18n="contact.formKicker">Send us a message</span><h2 id="contact-form-title" data-i18n="contact.formTitle">How can we help?</h2>
+        <form id="contact-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group"><label class="form-label" for="contact-name" data-i18n="contact.name">Your name</label><input class="form-input" id="contact-name" name="name" autocomplete="name" required aria-describedby="contact-error-name"><span class="field-error" id="contact-error-name" aria-live="polite"></span></div>
+            <div class="form-group"><label class="form-label" for="contact-phone-input" data-i18n="contact.phoneNumber">Phone number</label><input class="form-input" id="contact-phone-input" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="contact-error-phone"><span class="field-error" id="contact-error-phone" aria-live="polite"></span></div>
+            <div class="form-group"><label class="form-label" for="contact-email-input" data-i18n="contact.email">Email</label><input class="form-input" id="contact-email-input" name="email" type="email" autocomplete="email" required aria-describedby="contact-error-email"><span class="field-error" id="contact-error-email" aria-live="polite"></span></div>
+            <div class="form-group"><label class="form-label" for="contact-subject" data-i18n="contact.subject">Subject</label><select class="form-select" id="contact-subject" name="subject" required aria-describedby="contact-error-subject"><option value="" data-i18n="contact.chooseSubject">Choose a subject</option><option value="order" data-i18n="contact.subjectOrder">An order</option><option value="product" data-i18n="contact.subjectProduct">A product</option><option value="delivery" data-i18n="contact.subjectDelivery">Delivery</option><option value="other" data-i18n="contact.subjectOther">Something else</option></select><span class="field-error" id="contact-error-subject" aria-live="polite"></span></div>
+            <div class="form-group form-grid-wide"><label class="form-label" for="contact-message" data-i18n="contact.message">Message</label><textarea class="form-textarea" id="contact-message" name="message" rows="5" required aria-describedby="contact-error-message"></textarea><span class="field-error" id="contact-error-message" aria-live="polite"></span></div>
+          </div>
+          <p id="contact-form-status" class="form-status" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary btn-lg" data-i18n="contact.sendWhatsApp">Send via WhatsApp</button>
+        </form>
+      </div></section>
+      <aside class="contact-aside">
+        <div class="map-placeholder"><div class="map-pin" aria-hidden="true">⌖</div><p data-i18n="contact.mapText">Find us in Akwa, Douala. Message us for directions before visiting.</p><a id="map-link" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer" data-i18n="contact.openMap">Open map</a></div>
+        <div class="card contact-social-card"><div class="card-body"><h2 data-i18n="contact.followUs">Follow us</h2><div class="contact-social-links" id="contact-social-links"></div></div></div>
+        <div class="contact-help-box"><h2 data-i18n="contact.quickQuestion">Looking for a quick answer?</h2><p data-i18n="contact.faqText">Find answers to common questions in our FAQ.</p><a href="faq.html" class="text-button" data-i18n="contact.visitFaq">Visit the FAQ</a></div>
+      </aside>
+    </div></section>
+  </main>
+  <div id="site-footer"></div><div id="site-floating"></div>
+  <script src="js/config.js"></script><script src="js/i18n.js"></script><script src="js/utils.js"></script><script src="js/components.js"></script><script src="data/products.js"></script><script src="js/main.js"></script><script src="js/contact.js"></script>
+</body>
+</html>
