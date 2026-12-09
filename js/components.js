@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Mardi International - Shared UI Components
+   Berchiche Import International - Shared UI Components
    Injects announcement bar, header, mobile drawer, footer, and floating buttons.
    ========================================================================== */
 
 (function () {
-  const ANNOUNCEMENT_DISMISSED_KEY = "mardi_announcement_dismissed";
+  const ANNOUNCEMENT_DISMISSED_KEY = "bii_announcement_dismissed";
 
   const NAV_ITEMS = [
     { href: "index.html", key: "nav.home" },
@@ -22,7 +22,9 @@
       '      <path d="M12 2L14.8 8.2L21 9.2L16.5 13.6L17.6 19.8L12 16.8L6.4 19.8L7.5 13.6L3 9.2L9.2 8.2L12 2Z"/>' +
       "    </svg>" +
       "  </span>" +
-      '  <span class="brand-name">Mardi International</span>' +
+      '  <span class="brand-name brand-name-full" data-i18n="brand.full">Berchiche Import International</span>' +
+      '  <span class="brand-name brand-name-short" data-i18n="brand.short">Berchiche</span>' +
+      '  <span class="brand-name brand-name-tiny" data-i18n="brand.tiny">BII</span>' +
       "</a>"
     );
   }
@@ -78,7 +80,7 @@
     const host = document.getElementById("site-header");
     if (!host) return;
 
-    const activePage = window.MardiUtils ? window.MardiUtils.getActivePage() : "index.html";
+    const activePage = window.BerchicheUtils ? window.BerchicheUtils.getActivePage() : "index.html";
 
     const desktopLinks = NAV_ITEMS.map(function (item) {
       const activeClass = item.href === activePage ? " is-active" : "";
@@ -165,7 +167,7 @@
       "</aside>";
 
     wireMobileDrawer(host);
-    if (window.MardiUtils) window.MardiUtils.updateWishlistBadge();
+    if (window.BerchicheUtils) window.BerchicheUtils.updateWishlistBadge();
   }
 
   function wireMobileDrawer(host) {
@@ -208,9 +210,9 @@
     const host = document.getElementById("site-footer");
     if (!host) return;
 
-    const cfg = window.MardiConfig || {};
+    const cfg = window.BerchicheConfig || {};
     const contact = cfg.contact || {};
-    const lang = window.MardiI18n ? window.MardiI18n.getLang() : "en";
+    const lang = window.BerchicheI18n ? window.BerchicheI18n.getLang() : "en";
     const addressText = (contact.address && (contact.address[lang] || contact.address.en)) || "Douala, Cameroon";
 
     host.innerHTML =
@@ -259,7 +261,7 @@
       '        <ul class="footer-contact-list">' +
       '          <li>' + (contact.phone || "+237 600 00 00 00") + "</li>" +
       '          <li><span data-i18n="footer.whatsapp">WhatsApp</span>: ' + (contact.whatsappDisplay || "+237 600 00 00 00") + "</li>" +
-      '          <li>' + (contact.email || "contact@mardi-international.cm") + "</li>" +
+      '          <li>' + (contact.email || "contact@berchiche-import.cm") + "</li>" +
       '          <li data-footer-address>' + addressText + "</li>" +
       "        </ul>" +
       "      </div>" +
@@ -275,13 +277,13 @@
       '    <div class="footer-bottom">' +
       '      <p class="footer-payment-note" data-i18n="footer.paymentNote">MTN Mobile Money, Orange Money, Pay on Delivery</p>' +
       '      <nav class="footer-legal-links" data-i18n-aria="footer.legal" aria-label="Legal"><a href="privacy.html" data-i18n="footer.privacy">Privacy</a><a href="terms.html" data-i18n="footer.terms">Terms</a></nav>' +
-      '      <p data-i18n="footer.copyright">© 2026 Mardi International. All rights reserved.</p>' +
+      '      <p data-i18n="footer.copyright">© 2026 Berchiche Import International. All rights reserved.</p>' +
       "    </div>" +
       "  </div>" +
       "</footer>";
 
     // Keep footer address localized on language change
-    document.addEventListener("mardi:langchange", function (event) {
+    document.addEventListener("berchiche:langchange", function (event) {
       const addrEl = host.querySelector("[data-footer-address]");
       if (addrEl && contact.address) {
         addrEl.textContent = contact.address[event.detail.lang] || contact.address.en;
@@ -293,8 +295,8 @@
 
   function updateNewsletterStatus() {
     const status = document.getElementById("newsletter-status");
-    if (!status || !status.dataset.state || !window.MardiI18n) return;
-    status.textContent = window.MardiI18n.t("newsletter." + status.dataset.state);
+    if (!status || !status.dataset.state || !window.BerchicheI18n) return;
+    status.textContent = window.BerchicheI18n.t("newsletter." + status.dataset.state);
   }
 
   function wireNewsletter(host) {
@@ -315,11 +317,11 @@
       }
       input.removeAttribute("aria-invalid");
       try {
-        const emails = JSON.parse(localStorage.getItem("mardi_newsletter_emails") || "[]");
+        const emails = JSON.parse(localStorage.getItem("bii_newsletter_emails") || "[]");
         const list = Array.isArray(emails) ? emails : [];
         const normalized = input.value.trim().toLowerCase();
         if (list.indexOf(normalized) === -1) list.push(normalized);
-        localStorage.setItem("mardi_newsletter_emails", JSON.stringify(list));
+        localStorage.setItem("bii_newsletter_emails", JSON.stringify(list));
       } catch (e) {
         // The newsletter has no external mailing service in this frontend preview.
       }
@@ -340,7 +342,7 @@
     const host = document.getElementById("site-floating");
     if (!host) return;
 
-    const waNumber = (window.MardiConfig && window.MardiConfig.whatsappNumber) || "237600000000";
+    const waNumber = (window.BerchicheConfig && window.BerchicheConfig.whatsappNumber) || "237600000000";
     const waUrl = "https://wa.me/" + waNumber;
 
     host.innerHTML =
@@ -373,9 +375,9 @@
   function wireLanguageButtons() {
     document.addEventListener("click", function (event) {
       const btn = event.target.closest("[data-lang-btn]");
-      if (!btn || !window.MardiI18n) return;
+      if (!btn || !window.BerchicheI18n) return;
       const lang = btn.getAttribute("data-lang-btn");
-      window.MardiI18n.setLang(lang);
+      window.BerchicheI18n.setLang(lang);
     });
   }
 
@@ -406,7 +408,7 @@
     loader.id = "page-loader";
     loader.className = "page-loader";
     loader.setAttribute("aria-hidden", "true");
-    loader.innerHTML = '<span class="page-loader-mark">MI</span><span class="page-loader-spinner"></span>';
+    loader.innerHTML = '<span class="page-loader-mark">BII</span><span class="page-loader-spinner"></span>';
     document.body.appendChild(loader);
     let hidden = false;
     function hideLoader() {
@@ -421,7 +423,7 @@
     window.setTimeout(hideLoader, 1200);
   }
 
-  window.MardiComponents = {
+  window.BerchicheComponents = {
     init: init
   };
 })();

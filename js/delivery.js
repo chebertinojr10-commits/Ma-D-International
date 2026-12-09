@@ -1,28 +1,28 @@
-/* Mardi International - Regional delivery information */
+/* Berchiche Import International - Regional delivery information */
 (function () {
   function renderRegions() {
-    const lang = window.MardiI18n.getLang();
+    const lang = window.BerchicheI18n.getLang();
     const body = document.getElementById("delivery-region-rows");
-    body.innerHTML = window.MardiConfig.deliveryRegions.map(function (region) {
+    body.innerHTML = window.BerchicheConfig.deliveryRegions.map(function (region) {
       return '<tr><td><span class="mobile-cell-label" data-i18n="delivery.region">Region</span><strong>' +
-        window.MardiUtils.escapeHtml(region.name[lang] || region.name.en) + '</strong></td><td><span class="mobile-cell-label" data-i18n="delivery.fee">Delivery fee</span><strong>' +
-        window.MardiUtils.formatPrice(region.fee) + '</strong></td><td><span class="mobile-cell-label" data-i18n="delivery.time">Estimated time</span><span>' +
-        window.MardiI18n.t("delivery.days").replace("{{days}}", window.MardiUtils.escapeHtml(region.days)) + "</span></td></tr>";
+        window.BerchicheUtils.escapeHtml(region.name[lang] || region.name.en) + '</strong></td><td><span class="mobile-cell-label" data-i18n="delivery.fee">Delivery fee</span><strong>' +
+        window.BerchicheUtils.formatPrice(region.fee) + '</strong></td><td><span class="mobile-cell-label" data-i18n="delivery.time">Estimated time</span><span>' +
+        window.BerchicheI18n.t("delivery.days").replace("{{days}}", window.BerchicheUtils.escapeHtml(region.days)) + "</span></td></tr>";
     }).join("");
-    document.getElementById("delivery-threshold").textContent = window.MardiUtils.formatPrice(window.MardiConfig.currency.freeDeliveryThreshold);
-    window.MardiI18n.applyTranslations(body);
+    document.getElementById("delivery-threshold").textContent = window.BerchicheUtils.formatPrice(window.BerchicheConfig.currency.freeDeliveryThreshold);
+    window.BerchicheI18n.applyTranslations(body);
   }
 
   function init() {
     renderRegions();
-    const text = window.MardiI18n.t("delivery.trackingPrefill");
+    const text = window.BerchicheI18n.t("delivery.trackingPrefill");
     document.getElementById("delivery-whatsapp-link").href =
-      "https://wa.me/" + window.MardiConfig.whatsappNumber + "?text=" + encodeURIComponent(text);
-    document.addEventListener("mardi:langchange", function () {
+      "https://wa.me/" + window.BerchicheConfig.whatsappNumber + "?text=" + encodeURIComponent(text);
+    document.addEventListener("berchiche:langchange", function () {
       renderRegions();
       document.getElementById("delivery-whatsapp-link").href =
-        "https://wa.me/" + window.MardiConfig.whatsappNumber + "?text=" +
-        encodeURIComponent(window.MardiI18n.t("delivery.trackingPrefill"));
+        "https://wa.me/" + window.BerchicheConfig.whatsappNumber + "?text=" +
+        encodeURIComponent(window.BerchicheI18n.t("delivery.trackingPrefill"));
     });
   }
 

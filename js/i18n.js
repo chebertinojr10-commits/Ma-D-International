@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Mardi International - Bilingual Translation System (EN / FR)
+   Berchiche Import International - Bilingual Translation System (EN / FR)
    ==========================================================================
    HOW TO ADD A NEW TRANSLATION KEY:
    1. Add the same key name to BOTH the `en` and `fr` objects below.
@@ -9,7 +9,7 @@
    ========================================================================== */
 
 (function () {
-  const STORAGE_KEY = "mardi_lang";
+  const STORAGE_KEY = "bii_lang";
 
   const translations = {
     en: {
@@ -18,6 +18,35 @@
       "announcement.freeDelivery": "Free delivery for orders over 50,000 FCFA",
       "announcement.close": "Dismiss announcement",
 
+      "image.heroFamily": "Cameroonian family enjoying time together",
+      "image.heroBeauty": "Skincare and beauty products",
+      "image.heroBaby": "Parent caring for a baby",
+      "image.categoryBaby": "Baby and mom essentials",
+      "image.categoryBeauty": "Beauty and cosmetics products",
+      "image.categoryAppliances": "Small home appliances in a kitchen",
+      "image.categoryShoes": "Casual red sneakers",
+      "image.promoBaby": "Parent holding a young child",
+      "image.promoBeauty": "Beauty products arranged for self-care",
+      "image.bannerShop": "Families shopping for everyday essentials",
+      "image.bannerAbout": "A team working together",
+      "image.bannerContact": "A welcoming modern office",
+      "image.bannerDelivery": "City streets in Cameroon",
+      "image.bannerFaq": "Customer support team at work",
+      "image.aboutStory": "Family spending time together at home",
+      "image.aboutTeam": "Professional team collaborating",
+      "image.notFound": "City view while returning to the shop",
+      "image.testimonialOne": "Customer portrait",
+      "image.testimonialTwo": "Customer portrait",
+      "image.testimonialThree": "Customer portrait",
+      "image.mapTitle": "Map showing Akwa, Douala, Cameroon",
+      "contact.mapAria": "Map of Akwa, Douala, Cameroon",
+      "contact.mapCredit": "\u00a9 OpenStreetMap contributors",
+      "image.teamMemberOne": "Professional portrait of a team member",
+      "image.teamMemberTwo": "Professional portrait of a team member",
+      "image.teamMemberThree": "Professional portrait of a team member",
+      "brand.full": "Berchiche Import International",
+      "brand.short": "Berchiche",
+      "brand.tiny": "BII",
       "nav.home": "Home",
       "nav.shop": "Shop",
       "nav.about": "About",
@@ -44,7 +73,7 @@
       "footer.socialInstagram": "Instagram",
       "footer.socialTikTok": "TikTok",
       "footer.paymentNote": "MTN Mobile Money, Orange Money, Pay on Delivery",
-      "footer.copyright": "© 2026 Mardi International. All rights reserved.",
+      "footer.copyright": "© 2026 Berchiche Import International. All rights reserved.",
 
       "floating.whatsapp": "Chat with us on WhatsApp",
       "floating.top": "Back to top",
@@ -54,7 +83,7 @@
       "stub.browseShop": "Browse Shop",
       "stub.backHome": "Back to Home",
 
-      "page.home.title": "Welcome to Mardi International",
+      "page.home.title": "Welcome to Berchiche Import International",
       "home.eyebrow": "Made for life in Cameroon",
       "home.heroTitle": "Little moments. Beautiful essentials.",
       "home.heroText": "Discover quality baby and mom essentials, beauty, home appliances and shoes, delivered across Cameroon.",
@@ -68,7 +97,7 @@
       "home.promoBabyText": "Explore baby and mom essentials.",
       "home.promoBeautyTitle": "Make room for a little self-care",
       "home.promoBeautyText": "Find everyday beauty favorites.",
-      "home.featuredBrandsTitle": "Explore Mardi collections",
+      "home.featuredBrandsTitle": "Explore Berchiche collections",
       "home.categoriesTitle": "Shop by category",
       "home.categoriesText": "Everyday favorites for your family and home.",
       "home.featuredTitle": "Popular picks",
@@ -123,7 +152,7 @@
       "product.review2Name": "Samuel T.",
       "product.review1Text": "Very happy with this purchase. The quality is excellent.",
       "product.review2Text": "Good product and quick delivery.",
-      "product.orderGreeting": "Hello Mardi International!",
+      "product.orderGreeting": "Hello Berchiche Import International!",
       "product.orderRequest": "I would like to order:",
       "product.orderSize": "Size",
       "product.orderColor": "Color",
@@ -173,6 +202,8 @@
       "color.cream": "Cream",
       "color.deep-plum": "Deep Plum",
       "color.nude-rose": "Nude Rose",
+      "color.rose": "Rose",
+      "color.berry": "Berry",
       "color.cocoa": "Cocoa",
       "color.ivory": "Ivory",
       "color.peach": "Peach",
@@ -224,7 +255,7 @@
       "page.product.title": "Product Details",
       "page.cart.title": "Your Shopping Cart",
       "page.checkout.title": "Checkout",
-      "page.about.title": "About Mardi International",
+      "page.about.title": "About Berchiche Import International",
       "page.contact.title": "Contact Us",
       "page.delivery.title": "Delivery Information",
       "page.faq.title": "Frequently Asked Questions",
@@ -321,11 +352,11 @@
       "wishlist.emptyText": "Tap the heart on anything you love and find it here.",
       "wishlist.addToCart": "Add to cart",
       "wishlist.remove": "Remove from wishlist",
-      "about.title": "A little more about Mardi International",
+      "about.title": "A little more about Berchiche Import International",
       "about.subtitle": "Thoughtful essentials for everyday life in Cameroon.",
       "about.storyKicker": "Our story",
       "about.storyTitle": "A more thoughtful way to shop for everyday essentials",
-      "about.storyOne": "Mardi International grew from a simple idea: finding the things a family needs should feel easy, personal and dependable. We bring baby and mom essentials, beauty favorites, home appliances and shoes together in one welcoming place.",
+      "about.storyOne": "Berchiche Import International grew from a simple idea: finding the things a family needs should feel easy, personal and dependable. We bring baby and mom essentials, beauty favorites, home appliances and shoes together in one welcoming place.",
       "about.storyTwo": "From Douala, we serve customers across Cameroon with clear information, friendly WhatsApp support and delivery options that fit real life. Every order is a chance to make someone's day a little easier.",
       "about.missionKicker": "Why we are here",
       "about.missionTitle": "Our mission and values",
@@ -337,8 +368,8 @@
       "about.valueTrustText": "We explain options and stay available when you need help.",
       "about.valueCommunity": "Made for Cameroon",
       "about.valueCommunityText": "We keep local needs and local delivery in mind.",
-      "about.whyKicker": "The Mardi difference",
-      "about.whyTitle": "Why choose Mardi International",
+      "about.whyKicker": "The Berchiche difference",
+      "about.whyTitle": "Why choose Berchiche Import International",
       "about.featureRange": "Everyday essentials together",
       "about.featureRangeText": "Shop baby care, beauty, home and shoes in one place.",
       "about.featureSupport": "Friendly WhatsApp help",
@@ -411,7 +442,7 @@
       "contact.errorEmail": "Enter a valid email address.",
       "contact.errorSubject": "Please choose a subject.",
       "contact.errorMessage": "Please write a short message.",
-      "contact.messageGreeting": "Hello Mardi International, I have a question:",
+      "contact.messageGreeting": "Hello Berchiche Import International, I have a question:",
       "contact.whatsappReady": "Your message is ready in WhatsApp. We look forward to helping you.",
       "delivery.title": "Delivery across Cameroon, made clear",
       "delivery.subtitle": "See estimated fees and timing for your region before you order.",
@@ -445,9 +476,9 @@
       "delivery.trackingTitle": "Track your order on WhatsApp",
       "delivery.trackingText": "Message us with the phone number used for your order and your order number. We will let you know its current status and estimated arrival.",
       "delivery.trackButton": "Ask about an order",
-      "delivery.trackingPrefill": "Hello Mardi International, I would like an update on my order.",
+      "delivery.trackingPrefill": "Hello Berchiche Import International, I would like an update on my order.",
       "faq.title": "How can we help?",
-      "faq.subtitle": "Browse quick answers about shopping with Mardi International.",
+      "faq.subtitle": "Browse quick answers about shopping with Berchiche Import International.",
       "faq.searchLabel": "Search questions",
       "faq.searchPlaceholder": "Search a question or topic",
       "faq.orders": "Orders",
@@ -460,7 +491,7 @@
       "faq.helpTitle": "Still need help?",
       "faq.helpText": "Chat with our team on WhatsApp and we'll do our best to assist.",
       "faq.chatWhatsApp": "Chat on WhatsApp",
-      "faq.whatsappPrefill": "Hello Mardi International, I need some help.",
+      "faq.whatsappPrefill": "Hello Berchiche Import International, I need some help.",
       "footer.privacy": "Privacy",
       "footer.terms": "Terms",
       "footer.legal": "Legal information",
@@ -486,7 +517,7 @@
       "privacy.updated": "Last updated: December 2026",
       "privacy.intro": "We want you to understand what information this website uses when you browse or place an order.",
       "privacy.localTitle": "Information stored in this browser",
-      "privacy.localText": "This frontend preview stores your cart, wishlist, language choice, recent products, newsletter signup and locally saved order confirmation in your browser's local storage. This information is not sent to a Mardi International server by this website.",
+      "privacy.localText": "This frontend preview stores your cart, wishlist, language choice, recent products, newsletter signup and locally saved order confirmation in your browser's local storage. This information is not sent to a Berchiche Import International server by this website.",
       "privacy.orderTitle": "Orders and WhatsApp",
       "privacy.orderText": "When you choose to order or contact us on WhatsApp, the details you submit are placed into a message addressed to the WhatsApp number shown on this site. You choose whether to send that message. WhatsApp then handles it under its own terms and privacy practices.",
       "privacy.formTitle": "Contact forms",
@@ -498,7 +529,7 @@
       "privacy.previewNote": "This information describes the current frontend preview. Store systems and practices may change before a full launch.",
       "terms.title": "Shopping terms",
       "terms.updated": "Last updated: December 2026",
-      "terms.intro": "These notes explain how product orders, delivery and payment work through Mardi International.",
+      "terms.intro": "These notes explain how product orders, delivery and payment work through Berchiche Import International.",
       "terms.ordersTitle": "Orders and availability",
       "terms.ordersText": "Product information and stock shown on this website are provided as a guide and may change. An order request is confirmed when our team replies on WhatsApp with availability and the agreed details.",
       "terms.pricesTitle": "Prices and offers",
@@ -549,6 +580,35 @@
       "announcement.freeDelivery": "Livraison gratuite pour les commandes de plus de 50 000 FCFA",
       "announcement.close": "Fermer l'annonce",
 
+      "image.heroFamily": "Famille camerounaise partageant un moment ensemble",
+      "image.heroBeauty": "Produits de soin et de beaute",
+      "image.heroBaby": "Parent prenant soin de son bebe",
+      "image.categoryBaby": "Essentiels pour bebe et maman",
+      "image.categoryBeauty": "Produits de beaute et cosmetiques",
+      "image.categoryAppliances": "Petits appareils menagers dans une cuisine",
+      "image.categoryShoes": "Baskets rouges decontractees",
+      "image.promoBaby": "Parent portant un jeune enfant",
+      "image.promoBeauty": "Produits de beaute pour les soins personnels",
+      "image.bannerShop": "Familles decouvrant les essentiels du quotidien",
+      "image.bannerAbout": "Une equipe travaillant ensemble",
+      "image.bannerContact": "Un bureau moderne et accueillant",
+      "image.bannerDelivery": "Rues d'une ville au Cameroun",
+      "image.bannerFaq": "Equipe d'assistance aux clients au travail",
+      "image.aboutStory": "Famille reunie a la maison",
+      "image.aboutTeam": "Equipe professionnelle en collaboration",
+      "image.notFound": "Vue de ville avant de retourner a la boutique",
+      "image.testimonialOne": "Portrait d'une cliente",
+      "image.testimonialTwo": "Portrait d'un client",
+      "image.testimonialThree": "Portrait d'une cliente",
+      "image.mapTitle": "Carte d'Akwa, Douala, Cameroun",
+      "contact.mapAria": "Carte d'Akwa, Douala, Cameroun",
+      "contact.mapCredit": "\u00a9 Contributeurs OpenStreetMap",
+      "image.teamMemberOne": "Portrait professionnel d'un membre de l'equipe",
+      "image.teamMemberTwo": "Portrait professionnel d'un membre de l'equipe",
+      "image.teamMemberThree": "Portrait professionnel d'un membre de l'equipe",
+      "brand.full": "Berchiche Import International",
+      "brand.short": "Berchiche",
+      "brand.tiny": "BII",
       "nav.home": "Accueil",
       "nav.shop": "Boutique",
       "nav.about": "À propos",
@@ -575,7 +635,7 @@
       "footer.socialInstagram": "Instagram",
       "footer.socialTikTok": "TikTok",
       "footer.paymentNote": "MTN Mobile Money, Orange Money, Paiement à la livraison",
-      "footer.copyright": "© 2026 Mardi International. Tous droits réservés.",
+      "footer.copyright": "© 2026 Berchiche Import International. Tous droits réservés.",
 
       "floating.whatsapp": "Discuter sur WhatsApp",
       "floating.top": "Haut de page",
@@ -585,7 +645,7 @@
       "stub.browseShop": "Voir la boutique",
       "stub.backHome": "Retour à l'accueil",
 
-      "page.home.title": "Bienvenue chez Mardi International",
+      "page.home.title": "Bienvenue chez Berchiche Import International",
       "home.eyebrow": "Pour la vie au Cameroun",
       "home.heroTitle": "Les petits moments. Les essentiels du quotidien.",
       "home.heroText": "Découvrez des articles bébé et maman, produits de beauté, électroménager et chaussures livrés partout au Cameroun.",
@@ -599,7 +659,7 @@
       "home.promoBabyText": "Decouvrez les essentiels pour bebe et maman.",
       "home.promoBeautyTitle": "Offrez-vous un moment de soin",
       "home.promoBeautyText": "Decouvrez nos essentiels beaute du quotidien.",
-      "home.featuredBrandsTitle": "Decouvrez les collections Mardi",
+      "home.featuredBrandsTitle": "Decouvrez les collections Berchiche",
       "home.categoriesTitle": "Acheter par catégorie",
       "home.categoriesText": "Des favoris du quotidien pour la famille et la maison.",
       "home.featuredTitle": "Produits populaires",
@@ -654,7 +714,7 @@
       "product.review2Name": "Samuel T.",
       "product.review1Text": "Très satisfaite de cet achat. La qualité est excellente.",
       "product.review2Text": "Bon produit et livraison rapide.",
-      "product.orderGreeting": "Bonjour Mardi International !",
+      "product.orderGreeting": "Bonjour Berchiche Import International !",
       "product.orderRequest": "Je souhaite commander :",
       "product.orderSize": "Taille",
       "product.orderColor": "Couleur",
@@ -704,6 +764,8 @@
       "color.cream": "Crème",
       "color.deep-plum": "Prune foncé",
       "color.nude-rose": "Rose nude",
+      "color.rose": "Rose",
+      "color.berry": "Baie",
       "color.cocoa": "Cacao",
       "color.ivory": "Ivoire",
       "color.peach": "Pêche",
@@ -753,7 +815,7 @@
       "page.product.title": "Détails du produit",
       "page.cart.title": "Votre panier",
       "page.checkout.title": "Finaliser la commande",
-      "page.about.title": "À propos de Mardi International",
+      "page.about.title": "À propos de Berchiche Import International",
       "page.contact.title": "Contactez-nous",
       "page.delivery.title": "Informations de livraison",
       "page.faq.title": "Foire aux questions",
@@ -850,11 +912,11 @@
       "wishlist.emptyText": "Touchez le cœur d'un article pour le retrouver ici.",
       "wishlist.addToCart": "Ajouter au panier",
       "wishlist.remove": "Retirer des favoris",
-      "about.title": "Un peu plus sur Mardi International",
+      "about.title": "Un peu plus sur Berchiche Import International",
       "about.subtitle": "Des essentiels bien choisis pour le quotidien au Cameroun.",
       "about.storyKicker": "Notre histoire",
       "about.storyTitle": "Une façon plus simple de trouver les essentiels du quotidien",
-      "about.storyOne": "Mardi International est né d'une idée simple : trouver ce dont une famille a besoin devrait être facile, humain et fiable. Nous réunissons les essentiels pour bébé et maman, les favoris beauté, l'électroménager et les chaussures dans un même espace accueillant.",
+      "about.storyOne": "Berchiche Import International est né d'une idée simple : trouver ce dont une famille a besoin devrait être facile, humain et fiable. Nous réunissons les essentiels pour bébé et maman, les favoris beauté, l'électroménager et les chaussures dans un même espace accueillant.",
       "about.storyTwo": "Depuis Douala, nous servons des clients partout au Cameroun avec des informations claires, une assistance WhatsApp conviviale et des options de livraison adaptées à la vie de tous les jours. Chaque commande est une occasion de simplifier la journée de quelqu'un.",
       "about.missionKicker": "Notre raison d'être",
       "about.missionTitle": "Notre mission et nos valeurs",
@@ -866,8 +928,8 @@
       "about.valueTrustText": "Nous expliquons les options et restons disponibles pour vous aider.",
       "about.valueCommunity": "Pensé pour le Cameroun",
       "about.valueCommunityText": "Nous gardons à l'esprit les besoins locaux et la livraison locale.",
-      "about.whyKicker": "La différence Mardi",
-      "about.whyTitle": "Pourquoi choisir Mardi International",
+      "about.whyKicker": "La différence Berchiche",
+      "about.whyTitle": "Pourquoi choisir Berchiche Import International",
       "about.featureRange": "Les essentiels au même endroit",
       "about.featureRangeText": "Bébé, beauté, maison et chaussures réunis dans une même boutique.",
       "about.featureSupport": "Une aide WhatsApp conviviale",
@@ -940,7 +1002,7 @@
       "contact.errorEmail": "Saisissez une adresse e-mail valide.",
       "contact.errorSubject": "Veuillez choisir un sujet.",
       "contact.errorMessage": "Veuillez écrire un court message.",
-      "contact.messageGreeting": "Bonjour Mardi International, j'ai une question :",
+      "contact.messageGreeting": "Bonjour Berchiche Import International, j'ai une question :",
       "contact.whatsappReady": "Votre message est prêt dans WhatsApp. Nous serons heureux de vous aider.",
       "delivery.title": "La livraison partout au Cameroun, en toute clarté",
       "delivery.subtitle": "Consultez les frais et délais estimés de votre région avant de commander.",
@@ -974,9 +1036,9 @@
       "delivery.trackingTitle": "Suivez votre commande sur WhatsApp",
       "delivery.trackingText": "Écrivez-nous avec le numéro de téléphone utilisé pour commander et votre numéro de commande. Nous vous indiquerons son statut et son arrivée estimée.",
       "delivery.trackButton": "Demander des nouvelles",
-      "delivery.trackingPrefill": "Bonjour Mardi International, je souhaite avoir des nouvelles de ma commande.",
+      "delivery.trackingPrefill": "Bonjour Berchiche Import International, je souhaite avoir des nouvelles de ma commande.",
       "faq.title": "Comment pouvons-nous vous aider ?",
-      "faq.subtitle": "Consultez les réponses aux questions fréquentes sur Mardi International.",
+      "faq.subtitle": "Consultez les réponses aux questions fréquentes sur Berchiche Import International.",
       "faq.searchLabel": "Rechercher une question",
       "faq.searchPlaceholder": "Rechercher une question ou un sujet",
       "faq.orders": "Commandes",
@@ -989,7 +1051,7 @@
       "faq.helpTitle": "Encore besoin d'aide ?",
       "faq.helpText": "Écrivez à notre équipe sur WhatsApp et nous ferons de notre mieux pour vous aider.",
       "faq.chatWhatsApp": "Discuter sur WhatsApp",
-      "faq.whatsappPrefill": "Bonjour Mardi International, j'ai besoin d'aide.",
+      "faq.whatsappPrefill": "Bonjour Berchiche Import International, j'ai besoin d'aide.",
       "footer.privacy": "Confidentialité",
       "footer.terms": "Conditions",
       "footer.legal": "Informations légales",
@@ -1015,7 +1077,7 @@
       "privacy.updated": "Dernière mise à jour : décembre 2026",
       "privacy.intro": "Nous souhaitons vous expliquer quelles informations ce site utilise lorsque vous le consultez ou passez commande.",
       "privacy.localTitle": "Informations enregistrées dans ce navigateur",
-      "privacy.localText": "Cet aperçu conserve le panier, les favoris, la langue choisie, les produits consultés, l'inscription à la newsletter et la confirmation locale de commande dans le stockage de votre navigateur. Ce site ne transmet pas ces informations à un serveur Mardi International.",
+      "privacy.localText": "Cet aperçu conserve le panier, les favoris, la langue choisie, les produits consultés, l'inscription à la newsletter et la confirmation locale de commande dans le stockage de votre navigateur. Ce site ne transmet pas ces informations à un serveur Berchiche Import International.",
       "privacy.orderTitle": "Commandes et WhatsApp",
       "privacy.orderText": "Si vous choisissez de commander ou de nous contacter sur WhatsApp, les informations saisies sont placées dans un message destiné au numéro WhatsApp affiché sur ce site. Vous choisissez de l'envoyer ou non. WhatsApp traite ensuite ce message selon ses propres conditions et pratiques de confidentialité.",
       "privacy.formTitle": "Formulaires de contact",
@@ -1027,7 +1089,7 @@
       "privacy.previewNote": "Ces informations décrivent l'aperçu actuel du site. Les systèmes et pratiques de la boutique pourront évoluer avant son lancement complet.",
       "terms.title": "Conditions d'achat",
       "terms.updated": "Dernière mise à jour : décembre 2026",
-      "terms.intro": "Ces informations expliquent le fonctionnement des commandes, de la livraison et du paiement chez Mardi International.",
+      "terms.intro": "Ces informations expliquent le fonctionnement des commandes, de la livraison et du paiement chez Berchiche Import International.",
       "terms.ordersTitle": "Commandes et disponibilité",
       "terms.ordersText": "Les informations sur les produits et les stocks affichées sur ce site sont indicatives et peuvent changer. Une demande est confirmée lorsque notre équipe vous répond sur WhatsApp avec la disponibilité et les détails convenus.",
       "terms.pricesTitle": "Prix et offres",
@@ -1119,6 +1181,16 @@
       }
     });
 
+    scope.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      const key = el.getAttribute("data-i18n-alt");
+      if (key) el.setAttribute("alt", t(key, lang));
+    });
+
+    scope.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      const key = el.getAttribute("data-i18n-title");
+      if (key) el.setAttribute("title", t(key, lang));
+    });
+
     // Update active state on all language toggle buttons
     document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
       const isCurrent = btn.getAttribute("data-lang-btn") === lang;
@@ -1135,14 +1207,14 @@
       // Ignore storage errors
     }
     applyTranslations();
-    document.dispatchEvent(new CustomEvent("mardi:langchange", { detail: { lang: lang } }));
+    document.dispatchEvent(new CustomEvent("berchiche:langchange", { detail: { lang: lang } }));
   }
 
   function init() {
     applyTranslations();
   }
 
-  window.MardiI18n = {
+  window.BerchicheI18n = {
     translations: translations,
     getLang: getLang,
     setLang: setLang,

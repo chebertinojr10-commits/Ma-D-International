@@ -1,4 +1,4 @@
-/* Mardi International - About page interactions */
+/* Berchiche Import International - About page interactions */
 (function () {
   function animateStats() {
     const stats = document.querySelectorAll("[data-count]");

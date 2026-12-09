@@ -1,9 +1,9 @@
-# Mardi International: Project Brief
+# Berchiche Import International: Project Brief
 
 Frontend-only e-commerce site for a real Cameroonian store. Plain HTML, CSS and vanilla JavaScript only. No frameworks, no build tools.
 
 ## Store
-- Name: Mardi International
+- Name: Berchiche Import International
 - Sells: baby and mom products (baby dresses, diapers, baby shoes), beauty and cosmetics, home appliances (boilers, irons, kettles), shoes.
 - Top 2 categories: Baby and Mom, then Beauty and Cosmetics.
 - Customers: all over Cameroon, shopping mostly on phones with limited data.
@@ -12,7 +12,7 @@ Frontend-only e-commerce site for a real Cameroonian store. Plain HTML, CSS and 
 - About 50 products at launch, stored in data/products.js.
 
 ## Structure
-mardi-international/
+berchiche-international/
 ├── index.html, shop.html, product.html, cart.html, checkout.html, about.html, contact.html, delivery.html, faq.html, 404.html
 ├── css/ variables.css, base.css, layout.css, components.css
 ├── js/ config.js, i18n.js, components.js, utils.js, main.js
@@ -27,7 +27,7 @@ mardi-international/
 
 ## Shared components (injected by js/components.js, not copied into each HTML file)
 - Announcement bar: "Free delivery for orders over 50,000 FCFA" (translatable, dismissible).
-- Header: text wordmark "Mardi International" with a small decorative icon, links (Home, Shop, About, Delivery, Contact), search icon, wishlist icon, cart icon with live item-count badge, EN | FR toggle, hamburger menu under 768px opening a slide-in menu.
+- Header: text wordmark "Berchiche Import International" with a small decorative icon, links (Home, Shop, About, Delivery, Contact), search icon, wishlist icon, cart icon with live item-count badge, EN | FR toggle, hamburger menu under 768px opening a slide-in menu.
 - Footer: logo, description, quick links, shop categories, contact details (placeholder phone, WhatsApp, email, address in Cameroon), social icons, payment note, copyright.
 - Floating WhatsApp button and back-to-top button, stacked vertically with a gap, fully inside the screen (right: 16px, bottom: 16px).
 - Highlight the current page in the navigation.

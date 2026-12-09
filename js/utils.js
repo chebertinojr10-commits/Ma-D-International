@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Mardi International - Utilities & LocalStorage Cart Helpers
+   Berchiche Import International - Utilities & LocalStorage Cart Helpers
    ========================================================================== */
 
 (function () {
-  const CART_KEY = "mardi_cart";
-  const WISHLIST_KEY = "mardi_wishlist";
+  const CART_KEY = "bii_cart";
+  const WISHLIST_KEY = "bii_wishlist";
 
   /**
    * Format a numeric price in FCFA consistently, e.g. 12500 -> "12,500 FCFA".
@@ -16,7 +16,7 @@
     const formatted = Math.round(num)
       .toString()
       .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-    const symbol = (window.MardiConfig && window.MardiConfig.currency.symbol) || "FCFA";
+    const symbol = (window.BerchicheConfig && window.BerchicheConfig.currency.symbol) || "FCFA";
     return formatted + " " + symbol;
   }
 
@@ -63,7 +63,7 @@
       // Ignore storage errors
     }
     updateCartBadge();
-    document.dispatchEvent(new CustomEvent("mardi:cartchange", { detail: { cart: cart } }));
+    document.dispatchEvent(new CustomEvent("berchiche:cartchange", { detail: { cart: cart } }));
   }
 
   function clearCart() {
@@ -103,7 +103,7 @@
       // Ignore storage errors
     }
     updateWishlistBadge();
-    document.dispatchEvent(new CustomEvent("mardi:wishlistchange", { detail: { wishlist: wishlist } }));
+    document.dispatchEvent(new CustomEvent("berchiche:wishlistchange", { detail: { wishlist: wishlist } }));
     return wishlist;
   }
 
@@ -199,7 +199,7 @@
     updateWishlistBadge();
   }
 
-  window.MardiUtils = {
+  window.BerchicheUtils = {
     formatPrice: formatPrice,
     escapeHtml: escapeHtml,
     getActivePage: getActivePage,
@@ -217,7 +217,7 @@
   };
 
   document.addEventListener("DOMContentLoaded", initBadges);
-  document.addEventListener("mardi:wishlistchange", updateWishlistBadge);
+  document.addEventListener("berchiche:wishlistchange", updateWishlistBadge);
   window.addEventListener("storage", function (event) {
     if (event.key === WISHLIST_KEY) updateWishlistBadge();
     if (event.key === CART_KEY) updateCartBadge();

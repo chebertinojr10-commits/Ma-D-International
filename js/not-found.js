@@ -1,4 +1,4 @@
-/* Mardi International - Helpful 404 search */
+/* Berchiche Import International - Helpful 404 search */
 (function () {
   document.addEventListener("DOMContentLoaded", function () {
     const form = document.getElementById("not-found-search");

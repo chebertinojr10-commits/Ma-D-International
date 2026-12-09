@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Mardi International - Components (Buttons, Cards, Forms, Header, Footer)
+   Berchiche Import International - Components (Buttons, Cards, Forms, Header, Footer)
    ========================================================================== */
 
 /* ---------- Buttons ---------- */
@@ -645,10 +645,10 @@
   border: 3px solid var(--color-blush-200);
   border-top-color: var(--color-plum);
   border-radius: var(--radius-full);
-  animation: mardi-spin 700ms linear infinite;
+  animation: berchiche-spin 700ms linear infinite;
 }
 
-@keyframes mardi-spin {
+@keyframes berchiche-spin {
   to { transform: rotate(360deg); }
 }
 

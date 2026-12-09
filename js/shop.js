@@ -22,7 +22,7 @@
 
   function getWishlist() {
     try {
-      const value = JSON.parse(localStorage.getItem("mardi_wishlist") || "[]");
+      const value = JSON.parse(localStorage.getItem("bii_wishlist") || "[]");
       return Array.isArray(value) ? value : [];
     } catch (e) {
       return [];
@@ -34,8 +34,8 @@
     const index = wishlist.indexOf(id);
     if (index >= 0) wishlist.splice(index, 1);
     else wishlist.push(id);
-    try { localStorage.setItem("mardi_wishlist", JSON.stringify(wishlist)); } catch (e) {}
-    document.dispatchEvent(new CustomEvent("mardi:wishlistchange"));
+    try { localStorage.setItem("bii_wishlist", JSON.stringify(wishlist)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("berchiche:wishlistchange"));
   }
 
   function initCategoryTabs() {
@@ -51,7 +51,7 @@
     host.innerHTML = categories.map(function (item) {
       return '<button type="button" class="category-tab' + (state.category === item[0] ? " is-active" : "") + '" data-category="' + item[0] + '" data-i18n="' + item[1] + '">' + item[1] + "</button>";
     }).join("");
-    window.MardiI18n.applyTranslations(host);
+    window.BerchicheI18n.applyTranslations(host);
   }
 
   function initFilterOptions() {
@@ -75,7 +75,7 @@
     const subcategoryHost = document.getElementById("subcategory-options");
     const sizeHost = document.getElementById("size-options");
     const colorHost = document.getElementById("color-options");
-    const products = window.MardiProducts.filter(function (product) {
+    const products = window.BerchicheProducts.filter(function (product) {
       return state.category === "all" || product.category === state.category;
     });
     const subcategories = unique(products.map(function (product) { return product.subcategory; }));
@@ -96,12 +96,12 @@
     colorHost.innerHTML = colors.map(function (color) {
       return '<button type="button" class="filter-chip' + (state.color === color ? " is-active" : "") + '" data-color="' + color + '" data-i18n="' + colorKey(color) + '">' + color + "</button>";
     }).join("");
-    window.MardiI18n.applyTranslations(subcategoryHost);
-    window.MardiI18n.applyTranslations(colorHost);
+    window.BerchicheI18n.applyTranslations(subcategoryHost);
+    window.BerchicheI18n.applyTranslations(colorHost);
   }
 
   function matches(product) {
-    const lang = window.MardiI18n.getLang();
+    const lang = window.BerchicheI18n.getLang();
     const haystack = (product.name[lang] + " " + product.name.en + " " + product.description[lang] + " " + product.subcategory).toLowerCase();
     if (state.category !== "all" && product.category !== state.category) return false;
     if (state.subcategory && product.subcategory !== state.subcategory) return false;
@@ -116,7 +116,7 @@
   }
 
   function getFiltered() {
-    const products = window.MardiProducts.filter(matches);
+    const products = window.BerchicheProducts.filter(matches);
     return products.sort(function (a, b) {
       if (state.sort === "price-low") return a.price - b.price;
       if (state.sort === "price-high") return b.price - a.price;
@@ -145,7 +145,7 @@
   function render() {
     const grid = document.getElementById("shop-grid");
     if (!grid) return;
-    const lang = window.MardiI18n.getLang();
+    const lang = window.BerchicheI18n.getLang();
     const wishlist = getWishlist();
     const filtered = getFiltered();
     const visible = filtered.slice(0, state.visible);
@@ -154,19 +154,19 @@
       const name = product.name[lang] || product.name.en;
       const image = product.images && product.images[0] ? product.images[0] : "images/placeholder-product.svg";
       const second = product.images && product.images[1] ? product.images[1] : image;
-      const oldPrice = product.oldPrice ? '<span class="shop-card-old-price">' + window.MardiUtils.formatPrice(product.oldPrice) + "</span>" : "";
+      const oldPrice = product.oldPrice ? '<span class="shop-card-old-price">' + window.BerchicheUtils.formatPrice(product.oldPrice) + "</span>" : "";
       const activeWishlist = wishlist.indexOf(product.id) >= 0;
       return (
         '<article class="shop-card">' +
-        '  <a class="shop-card-image" href="product.html?slug=' + encodeURIComponent(product.slug) + '" aria-label="' + window.MardiUtils.escapeHtml(name) + '">' +
-        '    <img src="' + image + '" width="800" height="800" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;" alt="' + window.MardiUtils.escapeHtml(name) + '" loading="lazy">' +
+        '  <a class="shop-card-image" href="product.html?slug=' + encodeURIComponent(product.slug) + '" aria-label="' + window.BerchicheUtils.escapeHtml(name) + '">' +
+        '    <img src="' + image + '" width="800" height="800" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;" alt="' + window.BerchicheUtils.escapeHtml(name) + '" loading="lazy">' +
         '    <img class="second-image" src="' + second + '" width="800" height="800" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;" alt="" loading="lazy">' +
         '    <div class="shop-card-badges">' + getBadges(product) + "</div>" +
         "  </a>" +
         '  <div class="shop-card-body">' +
-        '    <h2 class="shop-card-name"><a href="product.html?slug=' + encodeURIComponent(product.slug) + '">' + window.MardiUtils.escapeHtml(name) + "</a></h2>" +
+        '    <h2 class="shop-card-name"><a href="product.html?slug=' + encodeURIComponent(product.slug) + '">' + window.BerchicheUtils.escapeHtml(name) + "</a></h2>" +
         '    <div class="shop-card-rating" aria-label="' + stars(product.rating) + '">' + stars(product.rating) + ' <span>(' + (product.reviewCount || 0) + ")</span></div>" +
-        '    <div class="shop-card-prices"><span class="shop-card-price">' + window.MardiUtils.formatPrice(product.price) + "</span>" + oldPrice + "</div>" +
+        '    <div class="shop-card-prices"><span class="shop-card-price">' + window.BerchicheUtils.formatPrice(product.price) + "</span>" + oldPrice + "</div>" +
         '    <div class="shop-card-actions"><button type="button" class="btn btn-primary btn-sm" data-quick-add="' + product.id + '"' + (product.inStock ? "" : " disabled") + ' data-i18n="shop.quickAdd">Quick add</button>' +
         '      <button type="button" class="wishlist-button' + (activeWishlist ? " is-active" : "") + '" data-wishlist="' + product.id + '" data-i18n-aria="shop.wishlist" aria-label="Add to wishlist" aria-pressed="' + String(activeWishlist) + '">♥</button>' +
         "    </div>" +
@@ -179,26 +179,26 @@
     document.getElementById("load-more").hidden = visible.length >= filtered.length;
     document.getElementById("no-products").hidden = filtered.length !== 0;
     renderActiveFilters();
-    window.MardiI18n.applyTranslations(document.getElementById("result-count"));
-    window.MardiI18n.applyTranslations(grid);
+    window.BerchicheI18n.applyTranslations(document.getElementById("result-count"));
+    window.BerchicheI18n.applyTranslations(grid);
   }
 
   function renderActiveFilters() {
     const host = document.getElementById("active-filters");
     if (!host) return;
     const chips = [];
-    if (state.category !== "all") chips.push({ key: "category", label: window.MardiI18n.t("footer.cat" + ({"baby-mom":"BabyMom", beauty:"Beauty", appliances:"Appliances", shoes:"Shoes"}[state.category])) });
-    if (state.subcategory) chips.push({ key: "subcategory", label: window.MardiI18n.t(labelKey(state.subcategory)) });
+    if (state.category !== "all") chips.push({ key: "category", label: window.BerchicheI18n.t("footer.cat" + ({"baby-mom":"BabyMom", beauty:"Beauty", appliances:"Appliances", shoes:"Shoes"}[state.category])) });
+    if (state.subcategory) chips.push({ key: "subcategory", label: window.BerchicheI18n.t(labelKey(state.subcategory)) });
     if (state.size) chips.push({ key: "size", label: state.size });
-    if (state.color) chips.push({ key: "color", label: window.MardiI18n.t(colorKey(state.color)) });
-    if (state.maxPrice < 50000) chips.push({ key: "price", label: "≤ " + window.MardiUtils.formatPrice(state.maxPrice) });
-    if (state.inStock) chips.push({ key: "inStock", label: window.MardiI18n.t("shop.inStock") });
-    if (state.onSale) chips.push({ key: "onSale", label: window.MardiI18n.t("shop.onSale") });
+    if (state.color) chips.push({ key: "color", label: window.BerchicheI18n.t(colorKey(state.color)) });
+    if (state.maxPrice < 50000) chips.push({ key: "price", label: "≤ " + window.BerchicheUtils.formatPrice(state.maxPrice) });
+    if (state.inStock) chips.push({ key: "inStock", label: window.BerchicheI18n.t("shop.inStock") });
+    if (state.onSale) chips.push({ key: "onSale", label: window.BerchicheI18n.t("shop.onSale") });
     if (state.search) chips.push({ key: "search", label: '"' + state.search + '"' });
-    if (state.wishlistOnly) chips.push({ key: "wishlist", label: window.MardiI18n.t("shop.wishlistTitle") });
+    if (state.wishlistOnly) chips.push({ key: "wishlist", label: window.BerchicheI18n.t("shop.wishlistTitle") });
 
     host.innerHTML = chips.map(function (chip) {
-      return '<button type="button" class="active-filter-chip" data-remove-filter="' + chip.key + '">' + window.MardiUtils.escapeHtml(chip.label) + " ×</button>";
+      return '<button type="button" class="active-filter-chip" data-remove-filter="' + chip.key + '">' + window.BerchicheUtils.escapeHtml(chip.label) + " ×</button>";
     }).join("");
   }
 
@@ -218,7 +218,7 @@
     state.wishlistOnly = false;
     document.getElementById("shop-search").value = "";
     document.getElementById("price-range").value = "50000";
-    document.getElementById("range-max").textContent = window.MardiUtils.formatPrice(50000);
+    document.getElementById("range-max").textContent = window.BerchicheUtils.formatPrice(50000);
     document.getElementById("filter-in-stock").checked = false;
     document.getElementById("filter-on-sale").checked = false;
     document.getElementById("filter-category").value = "all";
@@ -261,7 +261,7 @@
     });
     document.getElementById("price-range").addEventListener("input", function (event) {
       state.maxPrice = Number(event.target.value);
-      document.getElementById("range-max").textContent = window.MardiUtils.formatPrice(state.maxPrice);
+      document.getElementById("range-max").textContent = window.BerchicheUtils.formatPrice(state.maxPrice);
       resetVisible();
       render();
     });
@@ -319,8 +319,8 @@
       const quick = event.target.closest("[data-quick-add]");
       const wish = event.target.closest("[data-wishlist]");
       if (quick) {
-        const product = window.MardiProducts.find(function (item) { return item.id === quick.dataset.quickAdd; });
-        if (product && product.inStock) window.MardiUtils.addToCart(product.id, 1, {
+        const product = window.BerchicheProducts.find(function (item) { return item.id === quick.dataset.quickAdd; });
+        if (product && product.inStock) window.BerchicheUtils.addToCart(product.id, 1, {
           size: product.sizes ? product.sizes[0] : null,
           color: product.colors ? product.colors[0] : null
         });
@@ -345,7 +345,7 @@
       if (key === "wishlist") state.wishlistOnly = false;
       document.getElementById("shop-search").value = state.search;
       document.getElementById("price-range").value = String(state.maxPrice);
-      document.getElementById("range-max").textContent = window.MardiUtils.formatPrice(state.maxPrice);
+      document.getElementById("range-max").textContent = window.BerchicheUtils.formatPrice(state.maxPrice);
       document.getElementById("filter-in-stock").checked = state.inStock;
       document.getElementById("filter-on-sale").checked = state.onSale;
       document.getElementById("filter-category").value = state.category;
@@ -365,13 +365,13 @@
     document.querySelectorAll("[data-filter-close]").forEach(function (button) {
       button.addEventListener("click", function () { openFilters(false); });
     });
-    document.addEventListener("mardi:langchange", render);
-    document.addEventListener("mardi:langchange", renderFilterOptions);
-    document.addEventListener("mardi:wishlistchange", render);
+    document.addEventListener("berchiche:langchange", render);
+    document.addEventListener("berchiche:langchange", renderFilterOptions);
+    document.addEventListener("berchiche:wishlistchange", render);
     window.addEventListener("storage", function (event) {
-      if (event.key === "mardi_wishlist") render();
+      if (event.key === "bii_wishlist") render();
     });
-    window.MardiI18n.applyTranslations(document);
+    window.BerchicheI18n.applyTranslations(document);
     render();
   }
 

@@ -1,4 +1,4 @@
-/* Mardi International - Searchable FAQ accordion */
+/* Berchiche Import International - Searchable FAQ accordion */
 (function () {
   const questions = [
     { group: "orders", question: "faq.qOrder1", answer: "faq.aOrder1" },
@@ -20,12 +20,12 @@
   let activeGroup = "orders";
 
   function searchableText(key, lang) {
-    return (window.MardiI18n.translations[lang][key] || "") + " " +
-      (window.MardiI18n.translations.en[key] || "");
+    return (window.BerchicheI18n.translations[lang][key] || "") + " " +
+      (window.BerchicheI18n.translations.en[key] || "");
   }
 
   function render() {
-    const lang = window.MardiI18n.getLang();
+    const lang = window.BerchicheI18n.getLang();
     const query = document.getElementById("faq-search").value.trim().toLocaleLowerCase();
     const visible = questions.filter(function (item) {
       if (!query && item.group !== activeGroup) return false;
@@ -35,17 +35,17 @@
     const host = document.getElementById("faq-list");
     host.innerHTML = visible.map(function (item) {
       return '<details class="faq-item"><summary><span data-i18n="' + item.question + '">' +
-        window.MardiI18n.t(item.question) + '</span><span class="faq-plus" aria-hidden="true">+</span></summary><p data-i18n="' +
-        item.answer + '">' + window.MardiI18n.t(item.answer) + "</p></details>";
+        window.BerchicheI18n.t(item.question) + '</span><span class="faq-plus" aria-hidden="true">+</span></summary><p data-i18n="' +
+        item.answer + '">' + window.BerchicheI18n.t(item.answer) + "</p></details>";
     }).join("");
     document.getElementById("faq-no-results").hidden = visible.length > 0;
-    window.MardiI18n.applyTranslations(host);
+    window.BerchicheI18n.applyTranslations(host);
   }
 
   function init() {
     document.getElementById("faq-whatsapp-link").href =
-      "https://wa.me/" + window.MardiConfig.whatsappNumber + "?text=" +
-      encodeURIComponent(window.MardiI18n.t("faq.whatsappPrefill"));
+      "https://wa.me/" + window.BerchicheConfig.whatsappNumber + "?text=" +
+      encodeURIComponent(window.BerchicheI18n.t("faq.whatsappPrefill"));
     document.querySelector(".faq-tabs").addEventListener("click", function (event) {
       const tab = event.target.closest("[data-faq-category]");
       if (!tab) return;
@@ -57,10 +57,10 @@
       render();
     });
     document.getElementById("faq-search").addEventListener("input", render);
-    document.addEventListener("mardi:langchange", function () {
+    document.addEventListener("berchiche:langchange", function () {
       document.getElementById("faq-whatsapp-link").href =
-        "https://wa.me/" + window.MardiConfig.whatsappNumber + "?text=" +
-        encodeURIComponent(window.MardiI18n.t("faq.whatsappPrefill"));
+        "https://wa.me/" + window.BerchicheConfig.whatsappNumber + "?text=" +
+        encodeURIComponent(window.BerchicheI18n.t("faq.whatsappPrefill"));
       render();
     });
     render();

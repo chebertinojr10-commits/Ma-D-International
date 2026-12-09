@@ -1,6 +1,6 @@
 (function () {
-  const RECENT_KEY = "mardi_recently_viewed";
-  const WISHLIST_KEY = "mardi_wishlist";
+  const RECENT_KEY = "bii_recently_viewed";
+  const WISHLIST_KEY = "bii_wishlist";
   let selectedSize = "";
   let selectedColor = "";
   let quantity = 1;
@@ -21,8 +21,8 @@
     if (index >= 0) wishlist.splice(index, 1);
     else wishlist.push(id);
     try { localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist)); } catch (e) {}
-    window.MardiUtils.updateWishlistBadge();
-    document.dispatchEvent(new CustomEvent("mardi:wishlistchange", { detail: { wishlist: wishlist } }));
+    window.BerchicheUtils.updateWishlistBadge();
+    document.dispatchEvent(new CustomEvent("berchiche:wishlistchange", { detail: { wishlist: wishlist } }));
   }
 
   function getRecent() {
@@ -60,11 +60,11 @@
 
   function validateOptions() {
     if (currentProduct.sizes && !selectedSize) {
-      window.alert(window.MardiI18n.t("product.selectSize"));
+      window.alert(window.BerchicheI18n.t("product.selectSize"));
       return false;
     }
     if (currentProduct.colors && !selectedColor) {
-      window.alert(window.MardiI18n.t("product.selectColor"));
+      window.alert(window.BerchicheI18n.t("product.selectColor"));
       return false;
     }
     return true;
@@ -72,7 +72,7 @@
 
   function addCurrentToCart() {
     if (!validateOptions()) return;
-    window.MardiUtils.addToCart(currentProduct.id, quantity, {
+    window.BerchicheUtils.addToCart(currentProduct.id, quantity, {
       size: selectedSize || null,
       color: selectedColor || null
     });
@@ -80,40 +80,40 @@
 
   function buyViaWhatsApp() {
     if (!validateOptions()) return;
-    const lang = window.MardiI18n.getLang();
+    const lang = window.BerchicheI18n.getLang();
     const name = currentProduct.name[lang] || currentProduct.name.en;
     const details = [
-      window.MardiI18n.t("product.orderGreeting"),
-      window.MardiI18n.t("product.orderRequest"),
+      window.BerchicheI18n.t("product.orderGreeting"),
+      window.BerchicheI18n.t("product.orderRequest"),
       name,
-      window.MardiI18n.t("product.orderSize") + ": " + (selectedSize || "-"),
-      window.MardiI18n.t("product.orderColor") + ": " + (selectedColor ? window.MardiI18n.t(colorKey(selectedColor)) : "-"),
-      window.MardiI18n.t("product.orderQuantity") + ": " + quantity,
-      window.MardiI18n.t("product.orderPrice") + ": " + window.MardiUtils.formatPrice(currentProduct.price * quantity)
+      window.BerchicheI18n.t("product.orderSize") + ": " + (selectedSize || "-"),
+      window.BerchicheI18n.t("product.orderColor") + ": " + (selectedColor ? window.BerchicheI18n.t(colorKey(selectedColor)) : "-"),
+      window.BerchicheI18n.t("product.orderQuantity") + ": " + quantity,
+      window.BerchicheI18n.t("product.orderPrice") + ": " + window.BerchicheUtils.formatPrice(currentProduct.price * quantity)
     ];
-    const number = window.MardiConfig && window.MardiConfig.whatsappNumber ? window.MardiConfig.whatsappNumber : "237600000000";
+    const number = window.BerchicheConfig && window.BerchicheConfig.whatsappNumber ? window.BerchicheConfig.whatsappNumber : "237600000000";
     window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(details.join("\n")), "_blank", "noopener,noreferrer");
   }
 
   function renderProduct(product) {
     currentProduct = product;
-    const lang = window.MardiI18n.getLang();
+    const lang = window.BerchicheI18n.getLang();
     const name = product.name[lang] || product.name.en;
     const description = product.description[lang] || product.description.en;
     const images = product.images && product.images.length ? product.images : ["images/placeholder-product.svg"];
     const wishlist = getWishlist().indexOf(product.id) >= 0;
-    const oldPrice = product.oldPrice ? window.MardiUtils.formatPrice(product.oldPrice) : "";
+    const oldPrice = product.oldPrice ? window.BerchicheUtils.formatPrice(product.oldPrice) : "";
     const discount = product.oldPrice ? Math.round((1 - product.price / product.oldPrice) * 100) : 0;
 
     const sizeButtons = (product.sizes || []).map(function (size) {
-      return '<button type="button" class="option-button" data-size-option="' + window.MardiUtils.escapeHtml(size) + '">' + window.MardiUtils.escapeHtml(size) + "</button>";
+      return '<button type="button" class="option-button" data-size-option="' + window.BerchicheUtils.escapeHtml(size) + '">' + window.BerchicheUtils.escapeHtml(size) + "</button>";
     }).join("");
     const colorButtons = (product.colors || []).map(function (color) {
-      return '<button type="button" class="option-button" data-color-option="' + window.MardiUtils.escapeHtml(color) + '" data-i18n="' + colorKey(color) + '">' + window.MardiUtils.escapeHtml(color) + "</button>";
+      return '<button type="button" class="option-button" data-color-option="' + window.BerchicheUtils.escapeHtml(color) + '" data-i18n="' + colorKey(color) + '">' + window.BerchicheUtils.escapeHtml(color) + "</button>";
     }).join("");
 
     const thumbnails = images.map(function (image, index) {
-      return '<button type="button" class="product-thumb' + (index === 0 ? " is-active" : "") + '" data-product-image="' + window.MardiUtils.escapeHtml(image) + '"><img src="' + window.MardiUtils.escapeHtml(image) + '" width="800" height="800" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;" alt="' + window.MardiUtils.escapeHtml(name) + '" ' + (index > 0 ? 'loading="lazy"' : "") + "></button>";
+      return '<button type="button" class="product-thumb' + (index === 0 ? " is-active" : "") + '" data-product-image="' + window.BerchicheUtils.escapeHtml(image) + '"><img src="' + window.BerchicheUtils.escapeHtml(image) + '" width="800" height="800" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;" alt="' + window.BerchicheUtils.escapeHtml(name) + '" ' + (index > 0 ? 'loading="lazy"' : "") + "></button>";
     }).join("");
 
     const specs = product.specs
@@ -125,7 +125,7 @@
           const localizedValue = lang === "fr" && /^\d+ years?$/.test(value)
             ? value.replace(/ years?$/, value.indexOf("1 ") === 0 ? " an" : " ans")
             : value;
-          return '<div><dt data-i18n="' + (labels[label] || "") + '">' + window.MardiUtils.escapeHtml(label) + "</dt><dd>" + window.MardiUtils.escapeHtml(localizedValue) + "</dd></div>";
+          return '<div><dt data-i18n="' + (labels[label] || "") + '">' + window.BerchicheUtils.escapeHtml(label) + "</dt><dd>" + window.BerchicheUtils.escapeHtml(localizedValue) + "</dd></div>";
         }).join("")
       : "";
 
@@ -133,14 +133,14 @@
       '<nav class="breadcrumb product-breadcrumb" aria-label="Breadcrumb"><a href="index.html" data-i18n="shop.home">Home</a><span>/</span><a href="shop.html" data-i18n="shop.breadcrumb">Shop</a><span>/</span><span data-i18n="product.breadcrumb">Product</span></nav>' +
       '<div class="product-main">' +
       '  <div class="product-gallery">' +
-      '    <div class="product-main-image"><img id="product-main-image" src="' + window.MardiUtils.escapeHtml(images[0]) + '" width="800" height="800" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;" alt="' + window.MardiUtils.escapeHtml(name) + '" data-i18n-aria="product.zoom"></div>' +
+      '    <div class="product-main-image"><img id="product-main-image" src="' + window.BerchicheUtils.escapeHtml(images[0]) + '" width="800" height="800" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;" alt="' + window.BerchicheUtils.escapeHtml(name) + '" data-i18n-aria="product.zoom"></div>' +
       '    <div class="product-thumbnails">' + thumbnails + "</div>" +
       "  </div>" +
       '  <div class="product-details">' +
       '    <div class="shop-card-badges product-detail-badges">' + renderBadges(product) + (product.oldPrice ? '<span class="badge badge-sale" data-i18n="shop.sale">Sale</span>' : "") + "</div>" +
-      '    <h1 class="product-name">' + window.MardiUtils.escapeHtml(name) + "</h1>" +
-      '    <div class="product-rating" aria-label="' + stars(product.rating) + " (" + (product.reviewCount || 0) + " " + window.MardiI18n.t("product.reviews") + ')\">' + stars(product.rating) + " (" + (product.reviewCount || 0) + ")</div>" +
-      '    <div class="product-price-row"><span class="product-price">' + window.MardiUtils.formatPrice(product.price) + "</span>" +
+      '    <h1 class="product-name">' + window.BerchicheUtils.escapeHtml(name) + "</h1>" +
+      '    <div class="product-rating" aria-label="' + stars(product.rating) + " (" + (product.reviewCount || 0) + " " + window.BerchicheI18n.t("product.reviews") + ')\">' + stars(product.rating) + " (" + (product.reviewCount || 0) + ")</div>" +
+      '    <div class="product-price-row"><span class="product-price">' + window.BerchicheUtils.formatPrice(product.price) + "</span>" +
       (oldPrice ? '<s class="shop-card-old-price">' + oldPrice + "</s>" : "") +
       (discount ? '<span class="product-discount">-' + discount + "%</span>" : "") + "</div>" +
       '    <span class="product-stock' + (product.inStock ? "" : " is-out") + '" data-i18n="' + (product.inStock ? "product.inStock" : "product.outOfStock") + '">' + (product.inStock ? "In stock" : "Out of stock") + "</span>" +
@@ -153,7 +153,7 @@
       "  </div>" +
       "</div>" +
       '<div class="product-tabs"><div class="product-tab-list" role="tablist"><button type="button" class="product-tab is-active" role="tab" data-product-tab="description" data-i18n="product.description">Description</button><button type="button" class="product-tab" role="tab" data-product-tab="specifications" data-i18n="product.specifications">Specifications</button><button type="button" class="product-tab" role="tab" data-product-tab="delivery" data-i18n="product.delivery">Delivery and Returns</button><button type="button" class="product-tab" role="tab" data-product-tab="reviews" data-i18n="product.reviews">Reviews</button></div>' +
-      '<div class="product-tab-panel" data-tab-panel="description">' + window.MardiUtils.escapeHtml(description) + "</div>" +
+      '<div class="product-tab-panel" data-tab-panel="description">' + window.BerchicheUtils.escapeHtml(description) + "</div>" +
       '<div class="product-tab-panel" data-tab-panel="specifications" hidden>' + (specs ? '<dl class="product-specs">' + specs + "</dl>" : '<p data-i18n="product.noSpecs">No additional specifications.</p>') + "</div>" +
       '<div class="product-tab-panel" data-tab-panel="delivery" hidden><p data-i18n="product.deliveryText">Delivery is available across Cameroon.</p><p data-i18n="product.returnsText">Contact us before exchanging an item.</p></div>' +
       '<div class="product-tab-panel" data-tab-panel="reviews" hidden><div class="sample-review"><strong data-i18n="product.review1Name">Amina M.</strong><span>★★★★★</span><p data-i18n="product.review1Text">Very happy with this purchase. The quality is excellent.</p></div><div class="sample-review"><strong data-i18n="product.review2Name">Samuel T.</strong><span>★★★★☆</span><p data-i18n="product.review2Text">Good product and quick delivery.</p></div></div>' +
@@ -161,13 +161,13 @@
 
     const sticky = document.getElementById("product-sticky");
     sticky.hidden = false;
-    sticky.innerHTML = '<span class="product-sticky-name">' + window.MardiUtils.escapeHtml(name) + "</span><button type=\"button\" class=\"btn btn-primary\" data-add-cart" + (product.inStock ? "" : " disabled") + " data-i18n=\"product.addToCart\">Add to Cart</button>";
+    sticky.innerHTML = '<span class="product-sticky-name">' + window.BerchicheUtils.escapeHtml(name) + "</span><button type=\"button\" class=\"btn btn-primary\" data-add-cart" + (product.inStock ? "" : " disabled") + " data-i18n=\"product.addToCart\">Add to Cart</button>";
 
     document.getElementById("product-quantity").value = quantity;
     wireProductEvents();
     saveRecent(product.id);
     renderRecommendations(product);
-    window.MardiI18n.applyTranslations(document);
+    window.BerchicheI18n.applyTranslations(document);
   }
 
   function wireProductEvents() {
@@ -225,7 +225,7 @@
     const shareButton = document.querySelector("[data-share]");
     if (shareButton) {
       shareButton.addEventListener("click", function () {
-        if (navigator.share) navigator.share({ title: currentProduct.name[window.MardiI18n.getLang()] || currentProduct.name.en, url: window.location.href });
+        if (navigator.share) navigator.share({ title: currentProduct.name[window.BerchicheI18n.getLang()] || currentProduct.name.en, url: window.location.href });
         else if (navigator.clipboard) navigator.clipboard.writeText(window.location.href);
       });
     }
@@ -240,25 +240,25 @@
   }
 
   function cardMarkup(product) {
-    const lang = window.MardiI18n.getLang();
+    const lang = window.BerchicheI18n.getLang();
     const name = product.name[lang] || product.name.en;
     const image = product.images && product.images[0] ? product.images[0] : "images/placeholder-product.svg";
-    const oldPrice = product.oldPrice ? '<span class="shop-card-old-price">' + window.MardiUtils.formatPrice(product.oldPrice) + "</span>" : "";
+    const oldPrice = product.oldPrice ? '<span class="shop-card-old-price">' + window.BerchicheUtils.formatPrice(product.oldPrice) + "</span>" : "";
     return [
       '<article class="shop-card">',
       '<a class="shop-card-image" href="product.html?slug=' + encodeURIComponent(product.slug) + '">',
-      '<img src="' + window.MardiUtils.escapeHtml(image) + '" width="800" height="800" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;" alt="' + window.MardiUtils.escapeHtml(name) + '" loading="lazy">',
+      '<img src="' + window.BerchicheUtils.escapeHtml(image) + '" width="800" height="800" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;" alt="' + window.BerchicheUtils.escapeHtml(name) + '" loading="lazy">',
       '<div class="shop-card-badges">' + renderBadges(product) + "</div></a>",
       '<div class="shop-card-body"><h2 class="shop-card-name"><a href="product.html?slug=' + encodeURIComponent(product.slug) + '">',
-      window.MardiUtils.escapeHtml(name),
+      window.BerchicheUtils.escapeHtml(name),
       '</a></h2><div class="shop-card-prices"><span class="shop-card-price">',
-      window.MardiUtils.formatPrice(product.price),
+      window.BerchicheUtils.formatPrice(product.price),
       "</span>", oldPrice, "</div></div></article>"
     ].join("");
   }
 
   function renderRecommendations(product) {
-    const related = window.MardiProducts.filter(function (item) {
+    const related = window.BerchicheProducts.filter(function (item) {
       return item.id !== product.id && item.category === product.category;
     }).slice(0, 4);
     if (related.length) {
@@ -267,7 +267,7 @@
     }
 
     const recent = getRecent().map(function (id) {
-      return window.MardiProducts.find(function (item) { return item.id === id; });
+      return window.BerchicheProducts.find(function (item) { return item.id === id; });
     }).filter(function (item) { return item && item.id !== product.id; }).slice(0, 4);
     if (recent.length) {
       document.getElementById("recent-section").hidden = false;
@@ -277,12 +277,12 @@
 
   function init() {
     const slug = new URLSearchParams(window.location.search).get("slug");
-    const product = window.MardiProducts.find(function (item) { return item.slug === slug; });
+    const product = window.BerchicheProducts.find(function (item) { return item.slug === slug; });
     if (!product) {
       document.getElementById("product-page").hidden = true;
       document.getElementById("product-not-found").hidden = false;
       document.getElementById("product-sticky").hidden = true;
-      window.MardiI18n.applyTranslations(document);
+      window.BerchicheI18n.applyTranslations(document);
       return;
     }
     document.getElementById("product-page").hidden = false;
@@ -290,7 +290,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", init);
-  document.addEventListener("mardi:langchange", function () {
+  document.addEventListener("berchiche:langchange", function () {
     if (currentProduct) renderProduct(currentProduct);
   });
 })();

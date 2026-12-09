@@ -1,16 +1,16 @@
 /* ==========================================================================
-   Mardi International - Main Page-Load Initialization
+   Berchiche Import International - Main Page-Load Initialization
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
-  if (window.MardiComponents) {
-    window.MardiComponents.init();
+  if (window.BerchicheComponents) {
+    window.BerchicheComponents.init();
   }
-  if (window.MardiI18n) {
-    window.MardiI18n.init();
+  if (window.BerchicheI18n) {
+    window.BerchicheI18n.init();
   }
-  if (window.MardiUtils) {
-    window.MardiUtils.updateCartBadge();
+  if (window.BerchicheUtils) {
+    window.BerchicheUtils.updateCartBadge();
   }
   renderHomeFeatured();
   renderHomeBrands();
@@ -19,10 +19,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
 function renderHomeBrands() {
   const host = document.getElementById("home-brands-grid");
-  const brands = window.MardiConfig && window.MardiConfig.featuredBrands;
+  const brands = window.BerchicheConfig && window.BerchicheConfig.featuredBrands;
   if (!host || !brands) return;
   host.innerHTML = brands.map(function (brand) {
-    return '<div class="home-brand"><img src="' + window.MardiUtils.escapeHtml(brand.image) + '" width="480" height="240" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;" alt="' + window.MardiUtils.escapeHtml(brand.name) + '" loading="lazy"></div>';
+    return '<div class="home-brand"><img src="' + window.BerchicheUtils.escapeHtml(brand.image) + '" width="480" height="240" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;" alt="' + window.BerchicheUtils.escapeHtml(brand.name) + '" loading="lazy"></div>';
   }).join("");
 }
 
@@ -53,11 +53,11 @@ function initHomeHeroSlider() {
 
 function renderHomeFeatured() {
   const host = document.getElementById("home-featured-grid");
-  if (!host || !window.MardiProducts || !window.MardiI18n || !window.MardiUtils) return;
+  if (!host || !window.BerchicheProducts || !window.BerchicheI18n || !window.BerchicheUtils) return;
 
   function draw() {
-    const lang = window.MardiI18n.getLang();
-    const featured = window.MardiProducts
+    const lang = window.BerchicheI18n.getLang();
+    const featured = window.BerchicheProducts
       .filter(function (product) { return product.tags && product.tags.indexOf("bestseller") !== -1; })
       .slice(0, 4);
 
@@ -70,19 +70,19 @@ function renderHomeFeatured() {
         return "";
       }).join("");
       const oldPrice = product.oldPrice
-        ? '<span class="product-card-old-price">' + window.MardiUtils.formatPrice(product.oldPrice) + "</span>"
+        ? '<span class="product-card-old-price">' + window.BerchicheUtils.formatPrice(product.oldPrice) + "</span>"
         : "";
 
       return (
         '<article class="product-card">' +
         '  <div class="product-card-image">' +
-        '    <img src="' + window.MardiUtils.escapeHtml(image) + '" width="800" height="800" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;" alt="' + window.MardiUtils.escapeHtml(name) + '" loading="lazy">' +
+        '    <img src="' + window.BerchicheUtils.escapeHtml(image) + '" width="800" height="800" onerror="this.onerror=null;this.src=&quot;images/placeholder-product.svg&quot;" alt="' + window.BerchicheUtils.escapeHtml(name) + '" loading="lazy">' +
         '    <div class="product-card-tags">' + tags + "</div>" +
         "  </div>" +
         '  <div class="product-card-body">' +
-        '    <h3 class="product-card-name">' + window.MardiUtils.escapeHtml(name) + "</h3>" +
+        '    <h3 class="product-card-name">' + window.BerchicheUtils.escapeHtml(name) + "</h3>" +
         '    <div class="product-card-prices">' +
-        '      <span class="product-card-price">' + window.MardiUtils.formatPrice(product.price) + "</span>" +
+        '      <span class="product-card-price">' + window.BerchicheUtils.formatPrice(product.price) + "</span>" +
         oldPrice +
         "    </div>" +
         '    <a class="btn btn-secondary btn-sm" href="product.html?slug=' + encodeURIComponent(product.slug) + '" data-i18n="home.viewProduct">View Product</a>' +
@@ -91,9 +91,9 @@ function renderHomeFeatured() {
       );
     }).join("");
 
-    window.MardiI18n.applyTranslations(host);
+    window.BerchicheI18n.applyTranslations(host);
   }
 
   draw();
-  document.addEventListener("mardi:langchange", draw);
+  document.addEventListener("berchiche:langchange", draw);
 }
